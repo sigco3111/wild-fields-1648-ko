@@ -1,7 +1,7 @@
 // ================= renderer core =================
 let renderer, scene, camera, sun, hemi, composer = null, bloomPass = null, gradePass = null, skyMesh = null;
 let VW = 1, VH = 1, DPR = 1;
-const QUAL = { level: 2, names: ['Low', 'Medium', 'High', 'Ultra'] };
+const QUAL = { level: 2, names: ['낮음', '중간', '높음', '최고'] };
 const CAM = { tx: 20, tz: 108, dist: 34, yaw: -Math.PI / 4, minD: 9, maxD: 78, pitch: 0.9, tyaw: -Math.PI / 4, tdist: 34 };
 const FOGTEX = (() => { const t = new THREE.DataTexture(new Uint8Array(N * N * 4), N, N, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
 const WEAR_RES = N * 4;

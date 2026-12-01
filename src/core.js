@@ -1,7 +1,8 @@
 'use strict';
 // ================= constants & helpers =================
 const N = 128;                       // map is N x N tiles, 1 tile = 1 world unit
-const RES = ['food', 'wood', 'stone', 'gold'];
+const RES = ['식량', '목재', '석재', '금'];
+function josa(w, pair) { const c = w.charCodeAt(w.length - 1); const b = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : true; return pair.split('/')[b ? 0 : 1]; }
 const F = 0, W = 1, S = 2, Au = 3;
 let RNG = Math.random;
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -22,44 +23,44 @@ let REVEAL = false; // show everything (menu backdrop)
 // ================= definitions =================
 // cost order: food, wood, stone, gold
 const UT = {
-  peasant: { name: 'Peasant', cls: 'worker', hp: 45, armor: 0, parmor: 0, speed: 1.55, r: 0.2, sight: 6, pop: 1, time: 14, cost: [50, 0, 0, 0], melee: { dmg: 3, cd: 1.5, range: 0.3 }, from: 'townhall', hk: 'Q', desc: 'Gathers food, wood, stone and gold. Builds and repairs.' },
-  pikeman: { name: 'Pikeman', cls: 'inf', hp: 90, armor: 2, parmor: 1, speed: 1.45, r: 0.22, sight: 6, pop: 1, time: 16, cost: [45, 35, 0, 0], melee: { dmg: 9, cd: 1.4, range: 0.65 }, bonus: { cav: 2.6 }, from: 'barracks', hk: 'Q', desc: 'Sturdy infantry with a long pike. Deals triple damage to cavalry.' },
-  musketeer: { name: 'Musketeer', cls: 'inf', ranged: true, hp: 70, armor: 0, parmor: 0, speed: 1.4, r: 0.22, sight: 8, pop: 1, time: 20, cost: [50, 20, 0, 35], gun: { dmg: 24, cd: 5.2, range: 7, acc: 0.62 }, melee: { dmg: 4, cd: 1.6, range: 0.35 }, from: 'barracks', hk: 'W', desc: 'Fires a heavy musket volley, then reloads. Weak in melee.' },
-  lighthorse: { name: 'Cossack Rider', cls: 'cav', hp: 125, armor: 1, parmor: 1, speed: 3.1, r: 0.36, sight: 8, pop: 2, time: 22, cost: [70, 0, 0, 40], melee: { dmg: 11, cd: 1.15, range: 0.45 }, bonus: { ranged: 1.7, art: 2.2, worker: 1.5 }, from: 'stable', hk: 'Q', desc: 'Fast sabre cavalry. Raids peasants, runs down musketeers and guns.' },
-  dragoon: { name: 'Dragoon', cls: 'cav', ranged: true, hp: 110, armor: 1, parmor: 1, speed: 2.7, r: 0.36, sight: 8, pop: 2, time: 26, cost: [80, 20, 0, 70], gun: { dmg: 20, cd: 5.8, range: 6, acc: 0.55 }, melee: { dmg: 6, cd: 1.5, range: 0.45 }, from: 'stable', hk: 'W', desc: 'Mounted musketeer. Rides in, dismounts the volley, rides out.' },
-  cuirassier: { name: 'Cuirassier', cls: 'cav', hp: 195, armor: 4, parmor: 3, speed: 2.35, r: 0.38, sight: 7, pop: 2, time: 30, cost: [90, 0, 0, 95], melee: { dmg: 17, cd: 1.5, range: 0.5 }, bonus: { ranged: 1.5, art: 2 }, from: 'stable', needs: 'blacksmith', hk: 'E', desc: 'Armoured heavy cavalry. Breaks infantry lines that have no pikes.' },
-  cannon: { name: 'Field Gun', cls: 'art', hp: 170, armor: 3, parmor: 6, speed: 0.85, r: 0.48, sight: 9, pop: 3, time: 40, cost: [0, 150, 50, 120], art: { dmg: 55, cd: 7.5, range: 13, min: 2.5, splash: 0.95 }, bonus: { bld: 3 }, from: 'foundry', hk: 'Q', desc: 'Long-range gun. Round shot bounces through ranks and smashes buildings.' },
+  peasant: { name: '농민', cls: 'worker', hp: 45, armor: 0, parmor: 0, speed: 1.55, r: 0.2, sight: 6, pop: 1, time: 14, cost: [50, 0, 0, 0], melee: { dmg: 3, cd: 1.5, range: 0.3 }, from: 'townhall', hk: 'Q', desc: '식량, 목재, 석재, 금을 채집합니다. 건물을 짓고 수리합니다.' },
+  pikeman: { name: '파이크병', cls: 'inf', hp: 90, armor: 2, parmor: 1, speed: 1.45, r: 0.22, sight: 6, pop: 1, time: 16, cost: [45, 35, 0, 0], melee: { dmg: 9, cd: 1.4, range: 0.65 }, bonus: { cav: 2.6 }, from: 'barracks', hk: 'Q', desc: '긴 파이크로 무장한 든든한 보병. 기병에게 세 배의 피해를 줍니다.' },
+  musketeer: { name: '머스킷병', cls: 'inf', ranged: true, hp: 70, armor: 0, parmor: 0, speed: 1.4, r: 0.22, sight: 8, pop: 1, time: 20, cost: [50, 20, 0, 35], gun: { dmg: 24, cd: 5.2, range: 7, acc: 0.62 }, melee: { dmg: 4, cd: 1.6, range: 0.35 }, from: 'barracks', hk: 'W', desc: '강력한 머스킷 일제사격을 쏘고 재장전합니다. 근접전에 약합니다.' },
+  lighthorse: { name: '코사크 기병', cls: 'cav', hp: 125, armor: 1, parmor: 1, speed: 3.1, r: 0.36, sight: 8, pop: 2, time: 22, cost: [70, 0, 0, 40], melee: { dmg: 11, cd: 1.15, range: 0.45 }, bonus: { ranged: 1.7, art: 2.2, worker: 1.5 }, from: 'stable', hk: 'Q', desc: '빠른 군도 기병. 농민을 습격하고 머스킷병과 대포를 추격합니다.' },
+  dragoon: { name: '용기병', cls: 'cav', ranged: true, hp: 110, armor: 1, parmor: 1, speed: 2.7, r: 0.36, sight: 8, pop: 2, time: 26, cost: [80, 20, 0, 70], gun: { dmg: 20, cd: 5.8, range: 6, acc: 0.55 }, melee: { dmg: 6, cd: 1.5, range: 0.45 }, from: 'stable', hk: 'W', desc: '말 탄 머스킷병. 다가가 일제사격을 쏘고 다시 빠져나갑니다.' },
+  cuirassier: { name: '흉갑기병', cls: 'cav', hp: 195, armor: 4, parmor: 3, speed: 2.35, r: 0.38, sight: 7, pop: 2, time: 30, cost: [90, 0, 0, 95], melee: { dmg: 17, cd: 1.5, range: 0.5 }, bonus: { ranged: 1.5, art: 2 }, from: 'stable', needs: 'blacksmith', hk: 'E', desc: '중무장 중기병. 파이크가 없는 보병 대열을 무너뜨립니다.' },
+  cannon: { name: '야전포', cls: 'art', hp: 170, armor: 3, parmor: 6, speed: 0.85, r: 0.48, sight: 9, pop: 3, time: 40, cost: [0, 150, 50, 120], art: { dmg: 55, cd: 7.5, range: 13, min: 2.5, splash: 0.95 }, bonus: { bld: 3 }, from: 'foundry', hk: 'Q', desc: '장거리 대포. 포탄이 대열 사이로 튀며 건물을 부숩니다.' },
 };
 const BT = {
-  townhall: { name: 'Town Hall', w: 4, h: 4, hp: 2600, armor: 3, time: 100, cost: [0, 350, 250, 150], pop: 15, sight: 13, drop: [1, 1, 1, 1], trains: ['peasant'], techs: ['tools', 'wheelbarrow'], gun: { dmg: 10, cd: 2.2, range: 7.5, acc: 0.6 }, hk: 'T', desc: 'Trains peasants and takes every resource. Its garrison fires on raiders.' },
-  house: { name: 'House', w: 2, h: 2, hp: 500, armor: 1, time: 20, cost: [0, 60, 0, 0], pop: 10, sight: 4, hk: 'Q', desc: 'A whitewashed cottage. Houses 10 more people.' },
-  mill: { name: 'Windmill', w: 3, h: 3, hp: 750, armor: 1, time: 30, cost: [0, 100, 0, 0], drop: [1, 0, 0, 0], sight: 5, techs: ['plough'], hk: 'W', desc: 'Takes food. Build farms around it.' },
-  farm: { name: 'Farm', w: 3, h: 3, hp: 220, armor: 0, time: 12, cost: [0, 60, 0, 0], walk: true, sight: 2, hk: 'E', desc: 'A wheat field one peasant can work forever.' },
-  storehouse: { name: 'Storehouse', w: 2, h: 2, hp: 650, armor: 1, time: 24, cost: [0, 100, 0, 0], drop: [0, 1, 1, 1], sight: 5, hk: 'R', desc: 'Takes wood, stone and gold. Build it by forests and mines.' },
-  barracks: { name: 'Barracks', w: 4, h: 3, hp: 1400, armor: 2, time: 45, cost: [0, 160, 60, 0], trains: ['pikeman', 'musketeer'], sight: 6, hk: 'A', desc: 'Trains pikemen and musketeers.' },
-  stable: { name: 'Stable', w: 4, h: 3, hp: 1300, armor: 2, time: 50, cost: [0, 160, 100, 0], trains: ['lighthorse', 'dragoon', 'cuirassier'], sight: 6, hk: 'S', desc: 'Trains Cossack riders, dragoons and cuirassiers.' },
-  blacksmith: { name: 'Armoury', w: 3, h: 3, hp: 1100, armor: 2, time: 45, cost: [0, 150, 120, 0], techs: ['cartridge', 'steelpikes', 'cuirass', 'barding', 'ballistics'], sight: 5, hk: 'D', desc: 'Researches weapons and armour.' },
-  foundry: { name: 'Foundry', w: 3, h: 3, hp: 1400, armor: 3, time: 60, cost: [0, 200, 180, 100], trains: ['cannon'], techs: ['heavyshot'], sight: 6, needs: 'blacksmith', hk: 'F', desc: 'Casts field guns.' },
-  tower: { name: 'Watch Tower', w: 2, h: 2, hp: 1500, armor: 4, time: 45, cost: [0, 80, 180, 0], gun: { dmg: 15, cd: 1.8, range: 8.5, acc: 0.65 }, sight: 10, hk: 'Z', desc: 'Stone tower with a musket garrison.' },
-  church: { name: 'Church', w: 3, h: 3, hp: 1500, armor: 2, time: 60, cost: [0, 200, 200, 100], heal: { r: 7, rate: 2 }, techs: ['faith'], sight: 6, hk: 'X', desc: 'Heals your wounded within 7 tiles.' },
+  townhall: { name: '마을 회관', w: 4, h: 4, hp: 2600, armor: 3, time: 100, cost: [0, 350, 250, 150], pop: 15, sight: 13, drop: [1, 1, 1, 1], trains: ['peasant'], techs: ['tools', 'wheelbarrow'], gun: { dmg: 10, cd: 2.2, range: 7.5, acc: 0.6 }, hk: 'T', desc: '농민을 훈련하고 모든 자원을 받습니다. 주둔병이 습격자를 사격합니다.' },
+  house: { name: '민가', w: 2, h: 2, hp: 500, armor: 1, time: 20, cost: [0, 60, 0, 0], pop: 10, sight: 4, hk: 'Q', desc: '하얗게 회칠한 오두막. 인구 10명을 더 수용합니다.' },
+  mill: { name: '풍차', w: 3, h: 3, hp: 750, armor: 1, time: 30, cost: [0, 100, 0, 0], drop: [1, 0, 0, 0], sight: 5, techs: ['plough'], hk: 'W', desc: '식량을 받습니다. 주변에 밭을 지으세요.' },
+  farm: { name: '밭', w: 3, h: 3, hp: 220, armor: 0, time: 12, cost: [0, 60, 0, 0], walk: true, sight: 2, hk: 'E', desc: '농민 한 명이 계속 일할 수 있는 밀밭입니다.' },
+  storehouse: { name: '창고', w: 2, h: 2, hp: 650, armor: 1, time: 24, cost: [0, 100, 0, 0], drop: [0, 1, 1, 1], sight: 5, hk: 'R', desc: '목재, 석재, 금을 받습니다. 숲과 광산 가까이에 지으세요.' },
+  barracks: { name: '병영', w: 4, h: 3, hp: 1400, armor: 2, time: 45, cost: [0, 160, 60, 0], trains: ['pikeman', 'musketeer'], sight: 6, hk: 'A', desc: '파이크병과 머스킷병을 훈련합니다.' },
+  stable: { name: '마구간', w: 4, h: 3, hp: 1300, armor: 2, time: 50, cost: [0, 160, 100, 0], trains: ['lighthorse', 'dragoon', 'cuirassier'], sight: 6, hk: 'S', desc: '코사크 기병, 용기병, 흉갑기병을 훈련합니다.' },
+  blacksmith: { name: '무기고', w: 3, h: 3, hp: 1100, armor: 2, time: 45, cost: [0, 150, 120, 0], techs: ['cartridge', 'steelpikes', 'cuirass', 'barding', 'ballistics'], sight: 5, hk: 'D', desc: '무기와 갑옷을 연구합니다.' },
+  foundry: { name: '주조소', w: 3, h: 3, hp: 1400, armor: 3, time: 60, cost: [0, 200, 180, 100], trains: ['cannon'], techs: ['heavyshot'], sight: 6, needs: 'blacksmith', hk: 'F', desc: '야전포를 주조합니다.' },
+  tower: { name: '감시탑', w: 2, h: 2, hp: 1500, armor: 4, time: 45, cost: [0, 80, 180, 0], gun: { dmg: 15, cd: 1.8, range: 8.5, acc: 0.65 }, sight: 10, hk: 'Z', desc: '머스킷 수비대가 있는 석탑입니다.' },
+  church: { name: '교회', w: 3, h: 3, hp: 1500, armor: 2, time: 60, cost: [0, 200, 200, 100], heal: { r: 7, rate: 2 }, techs: ['faith'], sight: 6, hk: 'X', desc: '반경 7타일 안의 부상자를 치료합니다.' },
 };
 const BUILD_MENU = ['house', 'mill', 'farm', 'storehouse', 'barracks', 'stable', 'blacksmith', 'foundry', 'tower', 'church', 'townhall'];
 const TECH = {
-  tools: { name: 'Iron Tools', at: 'townhall', cost: [100, 100, 0, 50], time: 30, desc: 'Peasants gather 20% faster.' },
-  wheelbarrow: { name: 'Wheelbarrow', at: 'townhall', cost: [150, 100, 0, 50], time: 35, desc: 'Peasants carry 15 instead of 10 and walk 10% faster.' },
-  plough: { name: 'Heavy Plough', at: 'mill', cost: [100, 150, 0, 0], time: 30, desc: 'Farms yield 30% more food.' },
-  cartridge: { name: 'Paper Cartridges', at: 'blacksmith', cost: [100, 0, 0, 150], time: 40, desc: 'Muskets reload 25% faster, towers included.' },
-  steelpikes: { name: 'Steel Pikeheads', at: 'blacksmith', cost: [100, 0, 50, 100], time: 35, desc: 'Pikemen deal 4 more damage.' },
-  cuirass: { name: 'Breastplates', at: 'blacksmith', cost: [150, 0, 100, 100], time: 45, desc: 'Infantry gain 1 melee and 1 ranged armour.' },
-  barding: { name: 'Barding', at: 'blacksmith', cost: [150, 0, 0, 150], time: 45, desc: 'Cavalry gain 25 hit points.' },
-  ballistics: { name: 'Ballistics', at: 'blacksmith', cost: [0, 100, 0, 200], time: 45, desc: 'Muskets and guns reach 1 tile farther.' },
-  heavyshot: { name: 'Heavy Shot', at: 'foundry', cost: [0, 150, 100, 150], time: 45, desc: 'Field guns deal 30% more damage.' },
-  faith: { name: 'Sermons', at: 'church', cost: [100, 0, 0, 150], time: 40, desc: 'The church heals twice as fast and 3 tiles wider.' },
+  tools: { name: '철제 연장', at: 'townhall', cost: [100, 100, 0, 50], time: 30, desc: '농민이 20% 더 빨리 채집합니다.' },
+  wheelbarrow: { name: '손수레', at: 'townhall', cost: [150, 100, 0, 50], time: 35, desc: '농민이 10 대신 15를 나르고 10% 더 빨리 걷습니다.' },
+  plough: { name: '중형 쟁기', at: 'mill', cost: [100, 150, 0, 0], time: 30, desc: '밭의 식량 생산량이 30% 늘어납니다.' },
+  cartridge: { name: '종이 탄약', at: 'blacksmith', cost: [100, 0, 0, 150], time: 40, desc: '머스킷 재장전이 25% 빨라집니다. 감시탑에도 적용됩니다.' },
+  steelpikes: { name: '강철 창날', at: 'blacksmith', cost: [100, 0, 50, 100], time: 35, desc: '파이크병의 공격력이 4 늘어납니다.' },
+  cuirass: { name: '흉갑', at: 'blacksmith', cost: [150, 0, 100, 100], time: 45, desc: '보병의 근접·원거리 방어력이 1 늘어납니다.' },
+  barding: { name: '마갑', at: 'blacksmith', cost: [150, 0, 0, 150], time: 45, desc: '기병의 체력이 25 늘어납니다.' },
+  ballistics: { name: '탄도학', at: 'blacksmith', cost: [0, 100, 0, 200], time: 45, desc: '머스킷과 대포의 사거리가 1타일 늘어납니다.' },
+  heavyshot: { name: '중형 포탄', at: 'foundry', cost: [0, 150, 100, 150], time: 45, desc: '야전포의 피해량이 30% 늘어납니다.' },
+  faith: { name: '설교', at: 'church', cost: [100, 0, 0, 150], time: 40, desc: '교회의 치료가 2배 빨라지고 범위가 3타일 넓어집니다.' },
 };
 const GATHER = { tree: 0.62, stone: 0.5, gold: 0.5, farm: 0.45, berry: 0.7 };
 const RES_OF = { tree: W, stone: S, gold: Au, farm: F, berry: F };
 const TEAM_COLORS = ['#b3262b', '#2f5fa8', '#3d8a3a', '#c9a227'];
-const TEAM_NAMES = ['Zaporozhian Host', 'Kingdom of the West', 'Duchy of the North', 'Sultanate of the South'];
+const TEAM_NAMES = ['자포로지아 호스트', '서쪽 왕국', '북쪽 공국', '남쪽 술탄국'];
 
 // ================= world state =================
 const G = {
@@ -98,7 +99,7 @@ function canAfford(t, c) { const r = G.teams[t].res; return r[0] >= c[0] && r[1]
 function pay(t, c) { const r = G.teams[t].res; for (let i = 0; i < 4; i++) r[i] -= c[i]; }
 function refund(t, c, k = 1) { const r = G.teams[t].res; for (let i = 0; i < 4; i++) r[i] += Math.floor(c[i] * k); }
 function costText(c) { return c.map((v, i) => v ? `${v} ${RES[i]}` : '').filter(Boolean).join(', '); }
-function needText(t, c) { const r = G.teams[t].res, miss = []; for (let i = 0; i < 4; i++) if (r[i] < c[i]) miss.push(`${Math.ceil(c[i] - r[i])} ${RES[i]}`); return 'Need ' + miss.join(' and '); }
+function needText(t, c) { const r = G.teams[t].res, miss = []; for (let i = 0; i < 4; i++) if (r[i] < c[i]) miss.push(`${Math.ceil(c[i] - r[i])} ${RES[i]}`); return miss.join(', ') + ' 부족'; }
 
 // ================= pathfinding =================
 // binary heap on parallel arrays keyed by tile index

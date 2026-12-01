@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Wild Fields 1648</title>
+<title>Wild Fields 1648 한글판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Spectral+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Spectral+SC:wght@600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
 /* Layout: full-bleed battlefield; walnut-and-brass command bar along the bottom (minimap, selection, orders), resource strip on top */
 :root {
   --ink: #120d08; --walnut: #241810; --walnut-2: #33241a; --walnut-3: #4a3524; --brass: #c19a52; --brass-dim: #8a6c38;
   --parchment: #ead9b4; --parchment-2: #d8c49a; --text: #f1e5c9; --muted: #b9a684; --crimson: #b3262b; --ok: #8fd18a; --warn: #e7b54a; --bad: #e0573f;
-  --display: 'IM Fell English SC', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --body: 'Spectral', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --label: 'Spectral SC', 'Spectral', Georgia, serif;
+  --display: 'IM Fell English SC', 'Noto Serif KR', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --body: 'Spectral', 'Noto Serif KR', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --label: 'Spectral SC', 'Spectral', 'Noto Serif KR', Georgia, serif;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -226,29 +226,29 @@ body.touch #tip { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } #tring.go { animation: none; } }
 </style>
 
-<canvas id="game" tabindex="0" aria-label="Battlefield"></canvas>
+<canvas id="game" tabindex="0" aria-label="전장"></canvas>
 <div id="vig" aria-hidden="true"></div>
 <canvas id="overlay" aria-hidden="true"></canvas>
 
 <div id="top" hidden>
-  <div class="res" id="r0" title="Food"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
-  <div class="res" id="r1" title="Wood"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
-  <div class="res" id="r2" title="Stone"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
-  <div class="res" id="r3" title="Gold"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
-  <div class="res" id="rp" title="Population"><canvas width="44" height="44"></canvas><b>0/0</b></div>
+  <div class="res" id="r0" title="식량"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
+  <div class="res" id="r1" title="목재"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
+  <div class="res" id="r2" title="석재"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
+  <div class="res" id="r3" title="금"><canvas width="44" height="44"></canvas><b>0</b><small></small></div>
+  <div class="res" id="rp" title="인구"><canvas width="44" height="44"></canvas><b>0/0</b></div>
   <span id="clock">0:00</span>
-  <button class="tbtn" id="btn-speed" title="Game speed (+/-)">1×</button>
-  <button class="tbtn" id="btn-menu" title="Menu (Esc)">Menu</button>
+  <button class="tbtn" id="btn-speed" title="게임 속도 (+/-)">1×</button>
+  <button class="tbtn" id="btn-menu" title="메뉴 (Esc)">메뉴</button>
 </div>
 <div id="alert" hidden></div>
 <div id="toasts" aria-live="polite"></div>
 
 <div id="bar" hidden>
   <div id="miniwrap">
-    <canvas id="mini" width="360" height="360" aria-label="Minimap"></canvas>
+    <canvas id="mini" width="360" height="360" aria-label="미니맵"></canvas>
     <span id="compass">N</span>
-    <button class="mbtn" id="btn-idle" title="Next idle peasant (.)">Idle<span class="n" id="idle-n">0</span></button>
-    <button class="mbtn" id="btn-army" title="Select the whole army (,)">Army</button>
+    <button class="mbtn" id="btn-idle" title="다음 유휴 농민 (.)">유휴<span class="n" id="idle-n">0</span></button>
+    <button class="mbtn" id="btn-army" title="전체 군대 선택 (,)">군대</button>
   </div>
   <div id="sel" class="panel">
     <div id="portrait"></div>
@@ -264,39 +264,39 @@ body.touch #tip { pointer-events: none; }
   <div id="cmds" class="panel"></div>
 </div>
 <div id="tip" class="panel" hidden></div>
-<div id="tbar" hidden><button class="tb ok" id="tb-ok" hidden>Build here</button><button class="tb" id="tb-x" hidden>Cancel</button><button class="tb" id="tb-desel" hidden>Deselect</button></div>
+<div id="tbar" hidden><button class="tb ok" id="tb-ok" hidden>여기에 건설</button><button class="tb" id="tb-x" hidden>취소</button><button class="tb" id="tb-desel" hidden>선택 해제</button></div>
 <div id="tring"></div>
 
 <div id="start" class="screen">
   <div class="card panel">
-    <div class="title">Wild Fields<small>Pike and shot on the steppe, 1648</small></div>
-    <p class="lede">Raise a town on the edge of the Wild Fields. Farm, fell the forests, quarry stone and mine gold, then muster pikemen, musketeers, Cossack horse and field guns. Burn the rival town halls before they burn yours.</p>
-    <div class="opt"><span>Opponents</span><div class="seg" id="o-ai"><button data-v="1" class="on">One</button><button data-v="2">Two</button><button data-v="3">Three</button></div></div>
-    <div class="opt"><span>Difficulty</span><div class="seg" id="o-diff"><button data-v="0">Easy</button><button data-v="1" class="on">Normal</button><button data-v="2">Hard</button></div></div>
-    <div class="opt"><span>Graphics</span><div class="seg" id="o-q"><button data-v="0">Low</button><button data-v="1">Medium</button><button data-v="2" class="on">High</button><button data-v="3">Ultra</button></div></div>
-    <button class="go" id="btn-start" disabled>Loading…</button>
-    <p class="credit" style="margin:8px 0 0;font-size:12px;opacity:.6;text-align:center">Scanned rocks, plants, props and textures: Poly Haven (CC0)</p>
+    <div class="title">Wild Fields<small>초원의 파이크 앤 샷, 1648</small></div>
+    <p class="lede">야생의 초원 변두리에 마을을 세우세요. 농사를 짓고, 숲을 벌고, 돌을 캐고, 금을 캐내어 파이크병, 머스킷병, 코사크 기병과 야전포를 모으세요. 적이 당신의 마을 회관을 불태우기 전에 먼저 불태우세요.</p>
+    <div class="opt"><span>상대</span><div class="seg" id="o-ai"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+    <div class="opt"><span>난이도</span><div class="seg" id="o-diff"><button data-v="0">쉬움</button><button data-v="1" class="on">보통</button><button data-v="2">어려움</button></div></div>
+    <div class="opt"><span>그래픽</span><div class="seg" id="o-q"><button data-v="0">낮음</button><button data-v="1">중간</button><button data-v="2" class="on">높음</button><button data-v="3">최고</button></div></div>
+    <button class="go" id="btn-start" disabled>불러오는 중…</button>
+    <p class="credit" style="margin:8px 0 0;font-size:12px;opacity:.6;text-align:center">스캔된 바위, 식물, 소품, 텍스처: Poly Haven (CC0)</p>
     <details>
-      <summary>How to play</summary>
+      <summary>플레이 방법</summary>
       <div class="keys touchkeys">
-        <kbd>Tap</kbd><span>Select a man or a building. With men selected, tap the ground, a forest, a mine or the enemy to give the order.</span>
-        <kbd>Double tap</kbd><span>Select every man of that kind on screen.</span>
-        <kbd>Drag</kbd><span>Move the map. Two fingers: pinch to zoom, twist to turn.</span>
-        <kbd>Hold, then drag</kbd><span>Box-select a regiment.</span>
-        <kbd>Hold and let go</kbd><span>Order to that spot. With a building selected it sets the rally point.</span>
-        <kbd>Grid buttons</kbd><span>Tap to build, train or research. Hold a button to queue five.</span>
-        <kbd>Idle, Army</kbd><span>Next idle peasant, the whole army. Tap the round map to look there.</span>
+        <kbd>탭</kbd><span>병사나 건물을 선택합니다. 병사가 선택된 상태에서 지면, 숲, 광산, 적을 탭하면 명령을 내립니다.</span>
+        <kbd>더블 탭</kbd><span>화면에 보이는 같은 종류의 병사를 모두 선택합니다.</span>
+        <kbd>드래그</kbd><span>지도를 움직입니다. 두 손가락: 핀치로 확대·축소, 비틀어 회전합니다.</span>
+        <kbd>길게 누른 후 드래그</kbd><span>부대를 범위 선택합니다.</span>
+        <kbd>길게 눌렀다 놓기</kbd><span>그 지점으로 명령을 내립니다. 건물이 선택된 상태면 집결지를 정합니다.</span>
+        <kbd>격자 버튼</kbd><span>탭해서 건설, 훈련, 연구합니다. 버튼을 길게 누르면 5개씩 예약됩니다.</span>
+        <kbd>유휴, 군대</kbd><span>다음 유휴 농민, 전체 군대입니다. 둥근 지도를 탭하면 그곳을 봅니다.</span>
       </div>
       <div class="keys deskkeys">
-        <kbd>Left click / drag</kbd><span>Select, box-select. Shift adds. Double-click selects that type on screen.</span>
-        <kbd>Right click</kbd><span>Move, attack, gather, build or repair, depending on what is under the cursor.</span>
-        <kbd>Right drag</kbd><span>Draw the front line: the regiment forms up along it, facing away from you.</span>
-        <kbd>A, then click</kbd><span>Attack-move: march and fight anything on the way.</span>
-        <kbd>Q W E R T …</kbd><span>The command grid: build, train, research.</span>
-        <kbd>Ctrl + 1–9</kbd><span>Make a group. Press the number to select it, twice to jump to it.</span>
-        <kbd>Arrows, screen edge</kbd><span>Scroll. Wheel zooms. Middle drag or [ ] turns the view.</span>
-        <kbd>.</kbd><span>Next idle peasant. <kbd>,</kbd> whole army. <kbd>H</kbd> town hall. <kbd>Space</kbd> last alert.</span>
-        <kbd>Esc</kbd><span>Cancel, deselect, or open the menu.</span>
+        <kbd>좌클릭 / 드래그</kbd><span>선택, 범위 선택. Shift로 추가 선택. 더블클릭하면 화면의 같은 종류를 선택합니다.</span>
+        <kbd>우클릭</kbd><span>커서 아래 대상에 따라 이동, 공격, 채집, 건설 또는 수리합니다.</span>
+        <kbd>우클릭 드래그</kbd><span>전열을 긋습니다: 부대가 그 선을 따라 진형을 짜고, 당신 반대쪽을 바라봅니다.</span>
+        <kbd>A 후 클릭</kbd><span>공격 이동: 행군하며 마주치는 적과 모두 싸웁니다.</span>
+        <kbd>Q W E R T …</kbd><span>명령 격자: 건설, 훈련, 연구.</span>
+        <kbd>Ctrl + 1–9</kbd><span>부대를 지정합니다. 숫자를 눌러 선택하고, 두 번 누르면 그곳으로 이동합니다.</span>
+        <kbd>방향키, 화면 가장자리</kbd><span>스크롤. 휠로 확대·축소. 가운데 드래그 또는 [ ] 로 시점을 돌립니다.</span>
+        <kbd>.</kbd><span>다음 유휴 농민. <kbd>,</kbd> 전체 군대. <kbd>H</kbd> 마을 회관. <kbd>Space</kbd> 마지막 경보.</span>
+        <kbd>Esc</kbd><span>취소, 선택 해제, 또는 메뉴를 엽니다.</span>
       </div>
     </details>
   </div>
@@ -304,21 +304,21 @@ body.touch #tip { pointer-events: none; }
 
 <div id="pause" class="screen" hidden>
   <div class="card panel">
-    <div class="title" style="font-size:54px">Council of War</div>
-    <div class="opt"><span>Graphics</span><div class="seg" id="p-q"><button data-v="0">Low</button><button data-v="1">Medium</button><button data-v="2">High</button><button data-v="3">Ultra</button></div></div>
-    <div class="opt"><span>Sound</span><div class="seg" id="p-snd"><button data-v="1" class="on">On</button><button data-v="0">Off</button></div></div>
-    <div class="opt"><span>Music</span><div class="seg" id="p-mus"><button data-v="1" class="on">On</button><button data-v="0">Off</button></div></div>
-    <button class="go" id="btn-resume">Resume</button>
-    <div class="row"><button class="ghost" id="btn-restart">New battle</button><button class="ghost" id="btn-quit">Surrender</button></div>
+    <div class="title" style="font-size:54px">작전 회의</div>
+    <div class="opt"><span>그래픽</span><div class="seg" id="p-q"><button data-v="0">낮음</button><button data-v="1">중간</button><button data-v="2">높음</button><button data-v="3">최고</button></div></div>
+    <div class="opt"><span>사운드</span><div class="seg" id="p-snd"><button data-v="1" class="on">켬</button><button data-v="0">끔</button></div></div>
+    <div class="opt"><span>음악</span><div class="seg" id="p-mus"><button data-v="1" class="on">켬</button><button data-v="0">끔</button></div></div>
+    <button class="go" id="btn-resume">계속</button>
+    <div class="row"><button class="ghost" id="btn-restart">새 전투</button><button class="ghost" id="btn-quit">항복</button></div>
   </div>
 </div>
 
 <div id="end" class="screen" hidden>
   <div class="card panel" style="width:min(680px,100%)">
-    <div class="title" id="end-title" style="font-size:60px">Victory</div>
+    <div class="title" id="end-title" style="font-size:60px">승리</div>
     <p class="lede" id="end-lede"></p>
     <div style="overflow-x:auto"><table id="endstats"></table></div>
-    <div class="row"><button class="ghost" id="btn-watch">Look at the field</button><button class="go" id="btn-again">New battle</button></div>
+    <div class="row"><button class="ghost" id="btn-watch">전장 둘러보기</button><button class="go" id="btn-again">새 전투</button></div>
   </div>
 </div>
 
@@ -336,7 +336,8 @@ window.WF_SCANS = {"meshes":{"boulder_01":{"p":"I2EoPns1iD034uM+jpvQPvBjrT1sl0I/
 'use strict';
 // ================= constants & helpers =================
 const N = 128;                       // map is N x N tiles, 1 tile = 1 world unit
-const RES = ['food', 'wood', 'stone', 'gold'];
+const RES = ['식량', '목재', '석재', '금'];
+function josa(w, pair) { const c = w.charCodeAt(w.length - 1); const b = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : true; return pair.split('/')[b ? 0 : 1]; }
 const F = 0, W = 1, S = 2, Au = 3;
 let RNG = Math.random;
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -357,44 +358,44 @@ let REVEAL = false; // show everything (menu backdrop)
 // ================= definitions =================
 // cost order: food, wood, stone, gold
 const UT = {
-  peasant: { name: 'Peasant', cls: 'worker', hp: 45, armor: 0, parmor: 0, speed: 1.55, r: 0.2, sight: 6, pop: 1, time: 14, cost: [50, 0, 0, 0], melee: { dmg: 3, cd: 1.5, range: 0.3 }, from: 'townhall', hk: 'Q', desc: 'Gathers food, wood, stone and gold. Builds and repairs.' },
-  pikeman: { name: 'Pikeman', cls: 'inf', hp: 90, armor: 2, parmor: 1, speed: 1.45, r: 0.22, sight: 6, pop: 1, time: 16, cost: [45, 35, 0, 0], melee: { dmg: 9, cd: 1.4, range: 0.65 }, bonus: { cav: 2.6 }, from: 'barracks', hk: 'Q', desc: 'Sturdy infantry with a long pike. Deals triple damage to cavalry.' },
-  musketeer: { name: 'Musketeer', cls: 'inf', ranged: true, hp: 70, armor: 0, parmor: 0, speed: 1.4, r: 0.22, sight: 8, pop: 1, time: 20, cost: [50, 20, 0, 35], gun: { dmg: 24, cd: 5.2, range: 7, acc: 0.62 }, melee: { dmg: 4, cd: 1.6, range: 0.35 }, from: 'barracks', hk: 'W', desc: 'Fires a heavy musket volley, then reloads. Weak in melee.' },
-  lighthorse: { name: 'Cossack Rider', cls: 'cav', hp: 125, armor: 1, parmor: 1, speed: 3.1, r: 0.36, sight: 8, pop: 2, time: 22, cost: [70, 0, 0, 40], melee: { dmg: 11, cd: 1.15, range: 0.45 }, bonus: { ranged: 1.7, art: 2.2, worker: 1.5 }, from: 'stable', hk: 'Q', desc: 'Fast sabre cavalry. Raids peasants, runs down musketeers and guns.' },
-  dragoon: { name: 'Dragoon', cls: 'cav', ranged: true, hp: 110, armor: 1, parmor: 1, speed: 2.7, r: 0.36, sight: 8, pop: 2, time: 26, cost: [80, 20, 0, 70], gun: { dmg: 20, cd: 5.8, range: 6, acc: 0.55 }, melee: { dmg: 6, cd: 1.5, range: 0.45 }, from: 'stable', hk: 'W', desc: 'Mounted musketeer. Rides in, dismounts the volley, rides out.' },
-  cuirassier: { name: 'Cuirassier', cls: 'cav', hp: 195, armor: 4, parmor: 3, speed: 2.35, r: 0.38, sight: 7, pop: 2, time: 30, cost: [90, 0, 0, 95], melee: { dmg: 17, cd: 1.5, range: 0.5 }, bonus: { ranged: 1.5, art: 2 }, from: 'stable', needs: 'blacksmith', hk: 'E', desc: 'Armoured heavy cavalry. Breaks infantry lines that have no pikes.' },
-  cannon: { name: 'Field Gun', cls: 'art', hp: 170, armor: 3, parmor: 6, speed: 0.85, r: 0.48, sight: 9, pop: 3, time: 40, cost: [0, 150, 50, 120], art: { dmg: 55, cd: 7.5, range: 13, min: 2.5, splash: 0.95 }, bonus: { bld: 3 }, from: 'foundry', hk: 'Q', desc: 'Long-range gun. Round shot bounces through ranks and smashes buildings.' },
+  peasant: { name: '농민', cls: 'worker', hp: 45, armor: 0, parmor: 0, speed: 1.55, r: 0.2, sight: 6, pop: 1, time: 14, cost: [50, 0, 0, 0], melee: { dmg: 3, cd: 1.5, range: 0.3 }, from: 'townhall', hk: 'Q', desc: '식량, 목재, 석재, 금을 채집합니다. 건물을 짓고 수리합니다.' },
+  pikeman: { name: '파이크병', cls: 'inf', hp: 90, armor: 2, parmor: 1, speed: 1.45, r: 0.22, sight: 6, pop: 1, time: 16, cost: [45, 35, 0, 0], melee: { dmg: 9, cd: 1.4, range: 0.65 }, bonus: { cav: 2.6 }, from: 'barracks', hk: 'Q', desc: '긴 파이크로 무장한 든든한 보병. 기병에게 세 배의 피해를 줍니다.' },
+  musketeer: { name: '머스킷병', cls: 'inf', ranged: true, hp: 70, armor: 0, parmor: 0, speed: 1.4, r: 0.22, sight: 8, pop: 1, time: 20, cost: [50, 20, 0, 35], gun: { dmg: 24, cd: 5.2, range: 7, acc: 0.62 }, melee: { dmg: 4, cd: 1.6, range: 0.35 }, from: 'barracks', hk: 'W', desc: '강력한 머스킷 일제사격을 쏘고 재장전합니다. 근접전에 약합니다.' },
+  lighthorse: { name: '코사크 기병', cls: 'cav', hp: 125, armor: 1, parmor: 1, speed: 3.1, r: 0.36, sight: 8, pop: 2, time: 22, cost: [70, 0, 0, 40], melee: { dmg: 11, cd: 1.15, range: 0.45 }, bonus: { ranged: 1.7, art: 2.2, worker: 1.5 }, from: 'stable', hk: 'Q', desc: '빠른 군도 기병. 농민을 습격하고 머스킷병과 대포를 추격합니다.' },
+  dragoon: { name: '용기병', cls: 'cav', ranged: true, hp: 110, armor: 1, parmor: 1, speed: 2.7, r: 0.36, sight: 8, pop: 2, time: 26, cost: [80, 20, 0, 70], gun: { dmg: 20, cd: 5.8, range: 6, acc: 0.55 }, melee: { dmg: 6, cd: 1.5, range: 0.45 }, from: 'stable', hk: 'W', desc: '말 탄 머스킷병. 다가가 일제사격을 쏘고 다시 빠져나갑니다.' },
+  cuirassier: { name: '흉갑기병', cls: 'cav', hp: 195, armor: 4, parmor: 3, speed: 2.35, r: 0.38, sight: 7, pop: 2, time: 30, cost: [90, 0, 0, 95], melee: { dmg: 17, cd: 1.5, range: 0.5 }, bonus: { ranged: 1.5, art: 2 }, from: 'stable', needs: 'blacksmith', hk: 'E', desc: '중무장 중기병. 파이크가 없는 보병 대열을 무너뜨립니다.' },
+  cannon: { name: '야전포', cls: 'art', hp: 170, armor: 3, parmor: 6, speed: 0.85, r: 0.48, sight: 9, pop: 3, time: 40, cost: [0, 150, 50, 120], art: { dmg: 55, cd: 7.5, range: 13, min: 2.5, splash: 0.95 }, bonus: { bld: 3 }, from: 'foundry', hk: 'Q', desc: '장거리 대포. 포탄이 대열 사이로 튀며 건물을 부숩니다.' },
 };
 const BT = {
-  townhall: { name: 'Town Hall', w: 4, h: 4, hp: 2600, armor: 3, time: 100, cost: [0, 350, 250, 150], pop: 15, sight: 13, drop: [1, 1, 1, 1], trains: ['peasant'], techs: ['tools', 'wheelbarrow'], gun: { dmg: 10, cd: 2.2, range: 7.5, acc: 0.6 }, hk: 'T', desc: 'Trains peasants and takes every resource. Its garrison fires on raiders.' },
-  house: { name: 'House', w: 2, h: 2, hp: 500, armor: 1, time: 20, cost: [0, 60, 0, 0], pop: 10, sight: 4, hk: 'Q', desc: 'A whitewashed cottage. Houses 10 more people.' },
-  mill: { name: 'Windmill', w: 3, h: 3, hp: 750, armor: 1, time: 30, cost: [0, 100, 0, 0], drop: [1, 0, 0, 0], sight: 5, techs: ['plough'], hk: 'W', desc: 'Takes food. Build farms around it.' },
-  farm: { name: 'Farm', w: 3, h: 3, hp: 220, armor: 0, time: 12, cost: [0, 60, 0, 0], walk: true, sight: 2, hk: 'E', desc: 'A wheat field one peasant can work forever.' },
-  storehouse: { name: 'Storehouse', w: 2, h: 2, hp: 650, armor: 1, time: 24, cost: [0, 100, 0, 0], drop: [0, 1, 1, 1], sight: 5, hk: 'R', desc: 'Takes wood, stone and gold. Build it by forests and mines.' },
-  barracks: { name: 'Barracks', w: 4, h: 3, hp: 1400, armor: 2, time: 45, cost: [0, 160, 60, 0], trains: ['pikeman', 'musketeer'], sight: 6, hk: 'A', desc: 'Trains pikemen and musketeers.' },
-  stable: { name: 'Stable', w: 4, h: 3, hp: 1300, armor: 2, time: 50, cost: [0, 160, 100, 0], trains: ['lighthorse', 'dragoon', 'cuirassier'], sight: 6, hk: 'S', desc: 'Trains Cossack riders, dragoons and cuirassiers.' },
-  blacksmith: { name: 'Armoury', w: 3, h: 3, hp: 1100, armor: 2, time: 45, cost: [0, 150, 120, 0], techs: ['cartridge', 'steelpikes', 'cuirass', 'barding', 'ballistics'], sight: 5, hk: 'D', desc: 'Researches weapons and armour.' },
-  foundry: { name: 'Foundry', w: 3, h: 3, hp: 1400, armor: 3, time: 60, cost: [0, 200, 180, 100], trains: ['cannon'], techs: ['heavyshot'], sight: 6, needs: 'blacksmith', hk: 'F', desc: 'Casts field guns.' },
-  tower: { name: 'Watch Tower', w: 2, h: 2, hp: 1500, armor: 4, time: 45, cost: [0, 80, 180, 0], gun: { dmg: 15, cd: 1.8, range: 8.5, acc: 0.65 }, sight: 10, hk: 'Z', desc: 'Stone tower with a musket garrison.' },
-  church: { name: 'Church', w: 3, h: 3, hp: 1500, armor: 2, time: 60, cost: [0, 200, 200, 100], heal: { r: 7, rate: 2 }, techs: ['faith'], sight: 6, hk: 'X', desc: 'Heals your wounded within 7 tiles.' },
+  townhall: { name: '마을 회관', w: 4, h: 4, hp: 2600, armor: 3, time: 100, cost: [0, 350, 250, 150], pop: 15, sight: 13, drop: [1, 1, 1, 1], trains: ['peasant'], techs: ['tools', 'wheelbarrow'], gun: { dmg: 10, cd: 2.2, range: 7.5, acc: 0.6 }, hk: 'T', desc: '농민을 훈련하고 모든 자원을 받습니다. 주둔병이 습격자를 사격합니다.' },
+  house: { name: '민가', w: 2, h: 2, hp: 500, armor: 1, time: 20, cost: [0, 60, 0, 0], pop: 10, sight: 4, hk: 'Q', desc: '하얗게 회칠한 오두막. 인구 10명을 더 수용합니다.' },
+  mill: { name: '풍차', w: 3, h: 3, hp: 750, armor: 1, time: 30, cost: [0, 100, 0, 0], drop: [1, 0, 0, 0], sight: 5, techs: ['plough'], hk: 'W', desc: '식량을 받습니다. 주변에 밭을 지으세요.' },
+  farm: { name: '밭', w: 3, h: 3, hp: 220, armor: 0, time: 12, cost: [0, 60, 0, 0], walk: true, sight: 2, hk: 'E', desc: '농민 한 명이 계속 일할 수 있는 밀밭입니다.' },
+  storehouse: { name: '창고', w: 2, h: 2, hp: 650, armor: 1, time: 24, cost: [0, 100, 0, 0], drop: [0, 1, 1, 1], sight: 5, hk: 'R', desc: '목재, 석재, 금을 받습니다. 숲과 광산 가까이에 지으세요.' },
+  barracks: { name: '병영', w: 4, h: 3, hp: 1400, armor: 2, time: 45, cost: [0, 160, 60, 0], trains: ['pikeman', 'musketeer'], sight: 6, hk: 'A', desc: '파이크병과 머스킷병을 훈련합니다.' },
+  stable: { name: '마구간', w: 4, h: 3, hp: 1300, armor: 2, time: 50, cost: [0, 160, 100, 0], trains: ['lighthorse', 'dragoon', 'cuirassier'], sight: 6, hk: 'S', desc: '코사크 기병, 용기병, 흉갑기병을 훈련합니다.' },
+  blacksmith: { name: '무기고', w: 3, h: 3, hp: 1100, armor: 2, time: 45, cost: [0, 150, 120, 0], techs: ['cartridge', 'steelpikes', 'cuirass', 'barding', 'ballistics'], sight: 5, hk: 'D', desc: '무기와 갑옷을 연구합니다.' },
+  foundry: { name: '주조소', w: 3, h: 3, hp: 1400, armor: 3, time: 60, cost: [0, 200, 180, 100], trains: ['cannon'], techs: ['heavyshot'], sight: 6, needs: 'blacksmith', hk: 'F', desc: '야전포를 주조합니다.' },
+  tower: { name: '감시탑', w: 2, h: 2, hp: 1500, armor: 4, time: 45, cost: [0, 80, 180, 0], gun: { dmg: 15, cd: 1.8, range: 8.5, acc: 0.65 }, sight: 10, hk: 'Z', desc: '머스킷 수비대가 있는 석탑입니다.' },
+  church: { name: '교회', w: 3, h: 3, hp: 1500, armor: 2, time: 60, cost: [0, 200, 200, 100], heal: { r: 7, rate: 2 }, techs: ['faith'], sight: 6, hk: 'X', desc: '반경 7타일 안의 부상자를 치료합니다.' },
 };
 const BUILD_MENU = ['house', 'mill', 'farm', 'storehouse', 'barracks', 'stable', 'blacksmith', 'foundry', 'tower', 'church', 'townhall'];
 const TECH = {
-  tools: { name: 'Iron Tools', at: 'townhall', cost: [100, 100, 0, 50], time: 30, desc: 'Peasants gather 20% faster.' },
-  wheelbarrow: { name: 'Wheelbarrow', at: 'townhall', cost: [150, 100, 0, 50], time: 35, desc: 'Peasants carry 15 instead of 10 and walk 10% faster.' },
-  plough: { name: 'Heavy Plough', at: 'mill', cost: [100, 150, 0, 0], time: 30, desc: 'Farms yield 30% more food.' },
-  cartridge: { name: 'Paper Cartridges', at: 'blacksmith', cost: [100, 0, 0, 150], time: 40, desc: 'Muskets reload 25% faster, towers included.' },
-  steelpikes: { name: 'Steel Pikeheads', at: 'blacksmith', cost: [100, 0, 50, 100], time: 35, desc: 'Pikemen deal 4 more damage.' },
-  cuirass: { name: 'Breastplates', at: 'blacksmith', cost: [150, 0, 100, 100], time: 45, desc: 'Infantry gain 1 melee and 1 ranged armour.' },
-  barding: { name: 'Barding', at: 'blacksmith', cost: [150, 0, 0, 150], time: 45, desc: 'Cavalry gain 25 hit points.' },
-  ballistics: { name: 'Ballistics', at: 'blacksmith', cost: [0, 100, 0, 200], time: 45, desc: 'Muskets and guns reach 1 tile farther.' },
-  heavyshot: { name: 'Heavy Shot', at: 'foundry', cost: [0, 150, 100, 150], time: 45, desc: 'Field guns deal 30% more damage.' },
-  faith: { name: 'Sermons', at: 'church', cost: [100, 0, 0, 150], time: 40, desc: 'The church heals twice as fast and 3 tiles wider.' },
+  tools: { name: '철제 연장', at: 'townhall', cost: [100, 100, 0, 50], time: 30, desc: '농민이 20% 더 빨리 채집합니다.' },
+  wheelbarrow: { name: '손수레', at: 'townhall', cost: [150, 100, 0, 50], time: 35, desc: '농민이 10 대신 15를 나르고 10% 더 빨리 걷습니다.' },
+  plough: { name: '중형 쟁기', at: 'mill', cost: [100, 150, 0, 0], time: 30, desc: '밭의 식량 생산량이 30% 늘어납니다.' },
+  cartridge: { name: '종이 탄약', at: 'blacksmith', cost: [100, 0, 0, 150], time: 40, desc: '머스킷 재장전이 25% 빨라집니다. 감시탑에도 적용됩니다.' },
+  steelpikes: { name: '강철 창날', at: 'blacksmith', cost: [100, 0, 50, 100], time: 35, desc: '파이크병의 공격력이 4 늘어납니다.' },
+  cuirass: { name: '흉갑', at: 'blacksmith', cost: [150, 0, 100, 100], time: 45, desc: '보병의 근접·원거리 방어력이 1 늘어납니다.' },
+  barding: { name: '마갑', at: 'blacksmith', cost: [150, 0, 0, 150], time: 45, desc: '기병의 체력이 25 늘어납니다.' },
+  ballistics: { name: '탄도학', at: 'blacksmith', cost: [0, 100, 0, 200], time: 45, desc: '머스킷과 대포의 사거리가 1타일 늘어납니다.' },
+  heavyshot: { name: '중형 포탄', at: 'foundry', cost: [0, 150, 100, 150], time: 45, desc: '야전포의 피해량이 30% 늘어납니다.' },
+  faith: { name: '설교', at: 'church', cost: [100, 0, 0, 150], time: 40, desc: '교회의 치료가 2배 빨라지고 범위가 3타일 넓어집니다.' },
 };
 const GATHER = { tree: 0.62, stone: 0.5, gold: 0.5, farm: 0.45, berry: 0.7 };
 const RES_OF = { tree: W, stone: S, gold: Au, farm: F, berry: F };
 const TEAM_COLORS = ['#b3262b', '#2f5fa8', '#3d8a3a', '#c9a227'];
-const TEAM_NAMES = ['Zaporozhian Host', 'Kingdom of the West', 'Duchy of the North', 'Sultanate of the South'];
+const TEAM_NAMES = ['자포로지아 호스트', '서쪽 왕국', '북쪽 공국', '남쪽 술탄국'];
 
 // ================= world state =================
 const G = {
@@ -433,7 +434,7 @@ function canAfford(t, c) { const r = G.teams[t].res; return r[0] >= c[0] && r[1]
 function pay(t, c) { const r = G.teams[t].res; for (let i = 0; i < 4; i++) r[i] -= c[i]; }
 function refund(t, c, k = 1) { const r = G.teams[t].res; for (let i = 0; i < 4; i++) r[i] += Math.floor(c[i] * k); }
 function costText(c) { return c.map((v, i) => v ? `${v} ${RES[i]}` : '').filter(Boolean).join(', '); }
-function needText(t, c) { const r = G.teams[t].res, miss = []; for (let i = 0; i < 4; i++) if (r[i] < c[i]) miss.push(`${Math.ceil(c[i] - r[i])} ${RES[i]}`); return 'Need ' + miss.join(' and '); }
+function needText(t, c) { const r = G.teams[t].res, miss = []; for (let i = 0; i < 4; i++) if (r[i] < c[i]) miss.push(`${Math.ceil(c[i] - r[i])} ${RES[i]}`); return miss.join(', ') + ' 부족'; }
 
 // ================= pathfinding =================
 // binary heap on parallel arrays keyed by tile index
@@ -1315,7 +1316,7 @@ function updateGather(u, dt) {
   const tm = G.teams[u.team], m = tm.mod, res = RES_OF[u.job.kind];
   if (u.sub === 'return') {
     const b = u.drop && alive(u.drop) && u.drop.done ? u.drop : (u.drop = dropFor(u, u.carryRes >= 0 ? u.carryRes : res));
-    if (!b) { u.state = 'idle'; if (u.team === 0) HOOK.toast('Build a Storehouse or Windmill to drop off ' + RES[u.carryRes >= 0 ? u.carryRes : res], 'warn'); return; }
+    if (!b) { u.state = 'idle'; if (u.team === 0) HOOK.toast(RES[u.carryRes >= 0 ? u.carryRes : res] + josa(RES[u.carryRes >= 0 ? u.carryRes : res], '을/를') + ' 맡기려면 창고나 풍차가 필요합니다', 'warn'); return; }
     if (bDist(u, b) < u.d.r + 0.35) {
       const amt = Math.floor(u.carry + 1e-6);
       if (u.carryRes >= 0) { tm.res[u.carryRes] += amt; tm.stats.gathered[u.carryRes] += amt; }
@@ -1408,8 +1409,8 @@ function afterBuild(u, b) {
 function queueUnit(b, type) {
   const d = UT[type], tm = G.teams[b.team];
   if (!b.done) return false;
-  if (d.needs && !G.builds.some(o => o.team === b.team && o.type === d.needs && o.done)) { if (b.team === 0) HOOK.toast(`Build an ${BT[d.needs].name} first`, 'warn'); return false; }
-  if (b.queue.length >= 8) { if (b.team === 0) HOOK.toast('The queue is full', 'warn'); return false; }
+  if (d.needs && !G.builds.some(o => o.team === b.team && o.type === d.needs && o.done)) { if (b.team === 0) HOOK.toast(`먼저 ${BT[d.needs].name}${josa(BT[d.needs].name, '을/를')} 지어야 합니다`, 'warn'); return false; }
+  if (b.queue.length >= 8) { if (b.team === 0) HOOK.toast('대기열이 가득 찼습니다', 'warn'); return false; }
   if (!canAfford(b.team, d.cost)) { if (b.team === 0) { HOOK.toast(needText(b.team, d.cost), 'warn'); HOOK.sfx('no'); } return false; }
   pay(b.team, d.cost); b.queue.push(type);
   return true;
@@ -1450,7 +1451,7 @@ function updateBuilding(b, dt) {
   const tm = G.teams[b.team], d = b.d;
   if (b.queue.length) {
     const ut = UT[b.queue[0]];
-    if (tm.pop + ut.pop > Math.min(tm.popCap, 250)) { if (b.team === 0 && (!b.popWarn || G.t - b.popWarn > 20)) { b.popWarn = G.t; HOOK.toast(tm.popCap >= 250 ? 'Population is at the 250 limit' : 'Not enough housing. Build a House', 'warn'); } }
+    if (tm.pop + ut.pop > Math.min(tm.popCap, 250)) { if (b.team === 0 && (!b.popWarn || G.t - b.popWarn > 20)) { b.popWarn = G.t; HOOK.toast(tm.popCap >= 250 ? '인구가 250 상한에 도달했습니다' : '주거 공간이 부족합니다. 민가를 건설하세요', 'warn'); } }
     else {
       b.qt += dt * (tm.ai ? tm.aiTrain || 1 : 1);
       if (b.qt >= ut.time) {
@@ -1875,7 +1876,7 @@ function newGame(opts) {
 // ================= renderer core =================
 let renderer, scene, camera, sun, hemi, composer = null, bloomPass = null, gradePass = null, skyMesh = null;
 let VW = 1, VH = 1, DPR = 1;
-const QUAL = { level: 2, names: ['Low', 'Medium', 'High', 'Ultra'] };
+const QUAL = { level: 2, names: ['낮음', '중간', '높음', '최고'] };
 const CAM = { tx: 20, tz: 108, dist: 34, yaw: -Math.PI / 4, minD: 9, maxD: 78, pitch: 0.9, tyaw: -Math.PI / 4, tdist: 34 };
 const FOGTEX = (() => { const t = new THREE.DataTexture(new Uint8Array(N * N * 4), N, N, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
 const WEAR_RES = N * 4;
@@ -5494,11 +5495,11 @@ function onScreen(u) { const s = project(u.x, heightAt(u.x, u.z) + 0.3, u.z); re
 // ---------- building placement ----------
 function startPlace(type) {
   const d = BT[type];
-  if (d.needs && !G.builds.some(b => b.team === 0 && b.type === d.needs && b.done)) { toast(`Build an ${BT[d.needs].name} first`, 'warn'); sfx('no'); return; }
+  if (d.needs && !G.builds.some(b => b.team === 0 && b.type === d.needs && b.done)) { toast(`먼저 ${BT[d.needs].name}${josa(BT[d.needs].name, '을/를')} 지어야 합니다`, 'warn'); sfx('no'); return; }
   if (!canAfford(0, d.cost)) { toast(needText(0, d.cost), 'warn'); sfx('no'); return; }
   UI.place = { type, tx: undefined, tz: undefined };
   UI.amode = false;
-  if (TOUCH.on) { UI.mouse.x = VW / 2; UI.mouse.y = VH * 0.42; touchHint('place', 'Tap where it should stand, then tap the outline or Build here'); }
+  if (TOUCH.on) { UI.mouse.x = VW / 2; UI.mouse.y = VH * 0.42; touchHint('place', '세울 위치를 탭한 다음 윤곽이나 "여기에 건설" 버튼을 탭하세요'); }
   updatePlaceFromMouse();
 }
 function updatePlaceFromMouse() {
@@ -5510,7 +5511,7 @@ function updatePlaceFromMouse() {
 function confirmPlace(shift) {
   const p = UI.place; if (!p || p.tx === undefined) return;
   const d = BT[p.type];
-  if (!canPlace(0, p.type, p.tx, p.tz)) { toast('You cannot build there', 'warn'); sfx('no'); return; }
+  if (!canPlace(0, p.type, p.tx, p.tz)) { toast('그곳에는 건설할 수 없습니다', 'warn'); sfx('no'); return; }
   if (!canAfford(0, d.cost)) { toast(needText(0, d.cost), 'warn'); sfx('no'); UI.place = null; return; }
   pay(0, d.cost);
   const b = placeBuilding(p.type, 0, p.tx, p.tz, false);
@@ -5592,10 +5593,10 @@ function cmdTip(c) {
   const tm = G.teams[0];
   const cost = arr => `<div class="cost">${arr.map((v, i) => v ? `<span class="${tm.res[i] < v ? 'no' : ''}">${v} ${RES[i]}</span>` : '').join('')}</div>`;
   const hk = c.hk && !TOUCH.on ? ` <kbd style="font-size:12px">${c.hk}</kbd>` : '';
-  if (c.kind === 'build') { const d = BT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}${d.needs ? ` Requires an ${BT[d.needs].name}.` : ''}</p>`; }
-  if (c.kind === 'train') { const d = UT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}</p><p style="margin-top:4px">${d.hp} hp · armour ${d.armor}/${d.parmor}${d.gun ? ` · range ${d.gun.range}` : d.art ? ` · range ${d.art.range}` : ''} · ${d.time}s${d.needs ? ` · needs an ${BT[d.needs].name}` : ''}. ${tl('Shift-click queues five.', 'Hold the button to queue five.')}</p>`; }
-  if (c.kind === 'tech') { const T = TECH[c.id]; return `<h4>${T.name}${hk}</h4>${tm.techs.has(c.id) ? '<div class="cost">Researched</div>' : cost(T.cost)}<p>${T.desc}</p>`; }
-  const T = { stop: ['Stop', 'Drop the current order.'], hold: ['Hold ground', 'Stand fast and fire only at what comes into range.'], amove: ['Attack-move', tl('Click a spot: march there and fight everything on the way. Hotkey A.', 'Tap a spot: march there and fight everything on the way.')], cancel: ['Cancel', 'Cancel the last item in the queue and get the cost back.'], line: ['Line', tl('Re-form in a wide line, three ranks deep. Right-drag on the ground to draw any front you like.', 'Re-form in a wide line, three ranks deep.')], column: ['Column', 'Re-form in a narrow column for roads and fords.'], square: ['Square', 'Re-form in a deep block.'] };
+  if (c.kind === 'build') { const d = BT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}${d.needs ? ` ${BT[d.needs].name} 필요.` : ''}</p>`; }
+  if (c.kind === 'train') { const d = UT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}</p><p style="margin-top:4px">체력 ${d.hp} · 방어력 ${d.armor}/${d.parmor}${d.gun ? ` · 사거리 ${d.gun.range}` : d.art ? ` · 사거리 ${d.art.range}` : ''} · ${d.time}초${d.needs ? ` · ${BT[d.needs].name} 필요` : ''}. ${tl('Shift+클릭으로 5개씩 예약합니다.', '버튼을 길게 눌러 5개씩 예약합니다.')}</p>`; }
+  if (c.kind === 'tech') { const T = TECH[c.id]; return `<h4>${T.name}${hk}</h4>${tm.techs.has(c.id) ? '<div class="cost">연구 완료</div>' : cost(T.cost)}<p>${T.desc}</p>`; }
+  const T = { stop: ['정지', '현재 명령을 중단합니다.'], hold: ['진지 사수', '제자리를 지키며 사거리 안으로 들어온 적만 공격합니다.'], amove: ['공격 이동', tl('지점을 클릭하면 그곳으로 행군하며 마주치는 적과 모두 싸웁니다. 단축키 A.', '지점을 탭하면 그곳으로 행군하며 마주치는 적과 모두 싸웁니다.')], cancel: ['취소', '대기열의 마지막 항목을 취소하고 비용을 돌려받습니다.'], line: ['횡대열', tl('세 줄 깊이의 넓은 횡열로 재편성합니다. 지상에서 우클릭 드래그로 원하는 전열을 그릴 수 있습니다.', '세 줄 깊이의 넓은 횡열로 재편성합니다.')], column: ['종대열', '도로와 여울에 맞는 좁은 종열로 재편성합니다.'], square: ['방진', '깊은 방진으로 재편성합니다.'] };
   const k = c.kind === 'form' ? c.id : c.kind;
   return `<h4>${T[k][0]}${hk}</h4><p>${T[k][1]}</p>`;
 }
@@ -5635,11 +5636,11 @@ function renderCmds() {
 
 // ---------- selection panel ----------
 function stateText(u) {
-  if (u.state === 'gather' && u.job) { const k = u.job.kind; const r = { tree: 'Chopping wood', stone: 'Quarrying stone', gold: 'Mining gold', farm: 'Farming', berry: 'Picking berries' }[k]; return u.sub === 'return' ? `Carrying ${Math.floor(u.carry)} ${RES[u.carryRes] || ''} home` : `${r}${u.carry >= 1 ? ` (${Math.floor(u.carry)}/${G.teams[u.team].mod.carry})` : ''}`; }
-  if (u.state === 'build') return u.bld && u.bld.done ? 'Repairing' : 'Building';
-  if (u.state === 'attack') return u.cd > 0 && (u.d.gun || u.d.art) ? 'Reloading' : 'Fighting';
-  if (u.state === 'move') return u.amove ? 'Advancing' : 'Marching';
-  return u.hold ? 'Holding ground' : 'Idle';
+  if (u.state === 'gather' && u.job) { const k = u.job.kind; const r = { tree: '벌목 중', stone: '채석 중', gold: '금 채굴 중', farm: '농사 중', berry: '열매 채집 중' }[k]; return u.sub === 'return' ? `${RES[u.carryRes] || ''} ${Math.floor(u.carry)} 운반 중` : `${r}${u.carry >= 1 ? ` (${Math.floor(u.carry)}/${G.teams[u.team].mod.carry})` : ''}`; }
+  if (u.state === 'build') return u.bld && u.bld.done ? '수리 중' : '건설 중';
+  if (u.state === 'attack') return u.cd > 0 && (u.d.gun || u.d.art) ? '재장전 중' : '전투 중';
+  if (u.state === 'move') return u.amove ? '진격 중' : '행군 중';
+  return u.hold ? '진지 사수 중' : '대기 중';
 }
 function refreshPanel(force) {
   UI.sel = UI.sel.filter(e => e.hp > 0);
@@ -5652,11 +5653,11 @@ function refreshPanel(force) {
   $('#sel').classList.toggle('none', !sel.length && !UI.inspect);
   if (!sel.length) {
     if (UI.inspect) {
-      const d = UI.inspect, nm = { gold: 'Gold mine', stone: 'Stone quarry', berry: 'Berry bushes' }[d.type];
-      name.textContent = nm; sub.textContent = `${Math.ceil(d.amt)} ${d.type === 'berry' ? 'food' : d.type} left`; hp.hidden = true;
+      const d = UI.inspect, nm = { gold: '금광', stone: '채석장', berry: '열매 덤불' }[d.type];
+      name.textContent = nm; sub.textContent = `남은 양 ${Math.ceil(d.amt)}`; hp.hidden = true;
       por.innerHTML = UI.icons['d_' + d.type] ? `<img src="${UI.icons['d_' + d.type]}" alt="">` : '';
     } else {
-      name.textContent = G.teams[0] ? G.teams[0].name : ''; sub.textContent = 'Select a unit or building'; hp.hidden = true; por.innerHTML = UI.icons.crest ? `<img src="${UI.icons.crest}" alt="">` : '';
+      name.textContent = G.teams[0] ? G.teams[0].name : ''; sub.textContent = '유닛이나 건물을 선택하세요'; hp.hidden = true; por.innerHTML = UI.icons.crest ? `<img src="${UI.icons.crest}" alt="">` : '';
     }
     renderCmds(); return;
   }
@@ -5671,22 +5672,22 @@ function refreshPanel(force) {
       sub.textContent = (e.team === 0 ? '' : tm.name + ' · ') + stateText(e);
       const m = tm.mod, atk = e.d.gun ? e.d.gun.dmg : e.d.art ? Math.round(e.d.art.dmg * m.cannon) : e.d.melee.dmg + (e.type === 'pikeman' ? m.pike : 0);
       const arm = e.d.armor + (e.d.cls === 'inf' ? m.infArmor : 0), parm = e.d.parmor + (e.d.cls === 'inf' ? m.infArmor : 0);
-      stats.innerHTML = `<span>HP <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>Attack <b>${atk}</b></span><span>Armour <b>${arm}/${parm}</b></span>${e.d.gun || e.d.art ? `<span>Range <b>${attackRange(e)}</b></span>` : ''}<span>Speed <b>${e.d.speed}</b></span>`;
+      stats.innerHTML = `<span>체력 <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>공격력 <b>${atk}</b></span><span>방어력 <b>${arm}/${parm}</b></span>${e.d.gun || e.d.art ? `<span>사거리 <b>${attackRange(e)}</b></span>` : ''}<span>속도 <b>${e.d.speed}</b></span>`;
     } else {
-      const st = !e.done ? `Under construction, ${Math.floor(e.prog * 100)}%` : e.research ? `Researching ${TECH[e.research.id].name}` : e.queue.length ? `Training ${UT[e.queue[0]].name}` : e.d.drop ? 'Takes ' + RES.filter((r, i) => e.d.drop[i]).join(', ') : e.d.pop ? `Houses ${e.d.pop}` : e.type === 'farm' ? (e.farmer ? 'Being farmed' : tl('No farmer. Right-click it with a peasant', 'No farmer. Tap it with a peasant selected')) : '';
+      const st = !e.done ? `건설 중 ${Math.floor(e.prog * 100)}%` : e.research ? `${TECH[e.research.id].name} 연구 중` : e.queue.length ? `${UT[e.queue[0]].name} 훈련 중` : e.d.drop ? '자원 보관: ' + RES.filter((r, i) => e.d.drop[i]).join(', ') : e.d.pop ? `인구 ${e.d.pop} 수용` : e.type === 'farm' ? (e.farmer ? '경작 중' : tl('담당 농민이 없습니다. 농민으로 우클릭하세요', '담당 농민이 없습니다. 농민을 선택한 상태에서 탭하세요')) : '';
       sub.textContent = (e.team === 0 ? '' : tm.name + ' · ') + st;
-      stats.innerHTML = `<span>HP <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>Armour <b>${e.d.armor || 0}</b></span>${e.d.gun ? `<span>Range <b>${e.d.gun.range + tm.mod.range}</b></span>` : ''}`;
+      stats.innerHTML = `<span>체력 <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>방어력 <b>${e.d.armor || 0}</b></span>${e.d.gun ? `<span>사거리 <b>${e.d.gun.range + tm.mod.range}</b></span>` : ''}`;
       if (e.team === 0) {
-        if (e.research) { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = 'Cancel research'; b2.innerHTML = `<img src="${UI.icons['t_' + e.research.id]}" alt=""><i style="width:${e.research.t / TECH[e.research.id].time * 100}%"></i>`; b2.onclick = () => { cancelResearch(e); refreshPanel(true); }; queue.appendChild(b2); }
-        e.queue.forEach((t, i) => { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = 'Cancel ' + UT[t].name; b2.innerHTML = `<img src="${UI.icons['u_' + t]}" alt="">${i === 0 ? `<i style="width:${e.qt / UT[t].time * 100}%"></i>` : ''}`; b2.onclick = () => { const k = e.queue.lastIndexOf(t); if (k >= 0) { e.queue.splice(k, 1); refund(0, UT[t].cost); if (k === 0) e.qt = 0; } refreshPanel(true); }; queue.appendChild(b2); });
+        if (e.research) { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = '연구 취소'; b2.innerHTML = `<img src="${UI.icons['t_' + e.research.id]}" alt=""><i style="width:${e.research.t / TECH[e.research.id].time * 100}%"></i>`; b2.onclick = () => { cancelResearch(e); refreshPanel(true); }; queue.appendChild(b2); }
+        e.queue.forEach((t, i) => { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = UT[t].name + ' 취소'; b2.innerHTML = `<img src="${UI.icons['u_' + t]}" alt="">${i === 0 ? `<i style="width:${e.qt / UT[t].time * 100}%"></i>` : ''}`; b2.onclick = () => { const k = e.queue.lastIndexOf(t); if (k >= 0) { e.queue.splice(k, 1); refund(0, UT[t].cost); if (k === 0) e.qt = 0; } refreshPanel(true); }; queue.appendChild(b2); });
       }
     }
   } else {
     const counts = {}; for (const u of sel) counts[u.type] = (counts[u.type] || 0) + 1;
     por.innerHTML = `<img src="${UI.icons['u_' + e.type] || ''}" alt="">`;
-    const plural = (t, n) => n === 1 ? UT[t].name : UT[t].name === 'Pikeman' ? 'Pikemen' : UT[t].name === 'Cossack Rider' ? 'Cossack Riders' : UT[t].name + 's';
+    const plural = (t, n) => `${UT[t].name} ${n}명`;
     const kinds = Object.entries(counts);
-    name.textContent = kinds.length === 1 ? `${kinds[0][1]} ${plural(kinds[0][0], kinds[0][1])}` : kinds.length === 2 ? kinds.map(([t, n]) => `${n} ${plural(t, n)}`).join(' and ') : `${sel.length} men`;
+    name.textContent = kinds.length === 1 ? plural(kinds[0][0], kinds[0][1]) : kinds.length === 2 ? kinds.map(([t, n]) => plural(t, n)).join(', ') : `${sel.length}명`;
     sub.textContent = Object.entries(counts).map(([t, n]) => `${UT[t].name} ×${n}`).join(' · ');
     let hpS = 0, hpM = 0; for (const u of sel) { hpS += u.hp; hpM += u.maxhp; }
     hp.firstElementChild.style.width = clamp(hpS / hpM * 100, 0, 100) + '%';
@@ -5770,7 +5771,7 @@ function setupInput() {
     if (k === 'F10') { togglePause(true); e.preventDefault(); return; }
     if (/^[0-9]$/.test(k)) {
       const n = +k;
-      if (e.ctrlKey || e.metaKey) { e.preventDefault(); UI.groups[n] = mine().map(u => u.id); toast(`Group ${n} set`, ''); return; }
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); UI.groups[n] = mine().map(u => u.id); toast(`${n}번 부대로 지정했습니다`, ''); return; }
       const ids = UI.groups[n]; if (!ids) return;
       const units = G.units.filter(u => ids.includes(u.id));
       if (!units.length) return;
@@ -5818,11 +5819,11 @@ function setupInput() {
 function setSpeed() { G.speed = UI.speeds[UI.speedI]; $('#btn-speed').textContent = G.speed + '×'; }
 function idleNext() {
   const idle = G.units.filter(u => u.team === 0 && u.d.cls === 'worker' && u.state === 'idle');
-  if (!idle.length) { toast('Every peasant is at work'); return; }
+  if (!idle.length) { toast('모든 농민이 일하고 있습니다'); return; }
   UI.idleI = ((UI.idleI || 0) + 1) % idle.length;
   const u = idle[UI.idleI]; setSel([u]); centerOn(u.x, u.z); sfx('select');
 }
-function armyAll() { const a = G.units.filter(u => u.team === 0 && u.d.cls !== 'worker'); if (a.length) { setSel(a); sfx('select'); } else toast('You have no soldiers yet. Build a Barracks'); }
+function armyAll() { const a = G.units.filter(u => u.team === 0 && u.d.cls !== 'worker'); if (a.length) { setSel(a); sfx('select'); } else toast('아직 병사가 없습니다. 병영을 건설하세요'); }
 function edgeScroll(dt) {
   let dx = 0, dz = 0;
   const m = UI.mouse, e = 6;
@@ -6026,7 +6027,7 @@ function touchFrame(dt) {
     $('#tb-ok').hidden = !UI.place;
     $('#tb-x').hidden = !(UI.place || UI.amode);
     $('#tb-desel').hidden = !!(UI.place || UI.amode) || !(UI.sel.length || UI.inspect);
-    $('#tb-x').textContent = UI.amode ? 'Cancel attack' : 'Cancel';
+    $('#tb-x').textContent = UI.amode ? '공격 취소' : '취소';
   }
 }
 function touchHint(key, msg) {
@@ -6192,18 +6193,18 @@ function wireHooks() {
       case 'placed': if (WORLD) terrainFlatten(d); break;
       case 'treefall': treeFell(d); break;
       case 'fog': fogDirty = true; break;
-      case 'depleted': if (!attract && G.vis[idx(d.tx, d.tz)]) toast(`A ${d.type === 'berry' ? 'berry patch' : d.type + (d.type === 'gold' ? ' mine' : ' quarry')} is worked out`); break;
+      case 'depleted': if (!attract && G.vis[idx(d.tx, d.tz)]) toast(`${d.type === 'berry' ? '열매 덤불' : d.type === 'gold' ? '금광' : '채석장'}이 고갈되었습니다`); break;
       case 'attacked': if (attract) break;
         if (G.t - UI.attackT > 14 || !UI.lastAlert || hyp(UI.lastAlert.x - d.x, UI.lastAlert.z - d.z) > 18) {
-          if (G.t - UI.attackT > 4) { UI.attackT = G.t; showAlert(d.kind === 'b' ? `${d.d.name} under attack` : d.d.cls === 'worker' ? 'Peasants under attack' : 'Our men are engaged', d.x, d.z); sfx('horn'); }
+          if (G.t - UI.attackT > 4) { UI.attackT = G.t; showAlert(d.kind === 'b' ? `${d.d.name}${josa(d.d.name, '이/가')} 공격받고 있습니다` : d.d.cls === 'worker' ? '농민이 공격받고 있습니다' : '우리 병력이 교전 중입니다', d.x, d.z); sfx('horn'); }
         }
         break;
-      case 'built': if (!attract && d.team === 0) { toast(`${d.d.name} completed`); sfx('built'); } break;
-      case 'researched': if (!attract) { toast(`${TECH[d].name} researched`); sfx('research'); } break;
+      case 'built': if (!attract && d.team === 0) { toast(`${d.d.name}${josa(d.d.name, '이/가')} 완공되었습니다`); sfx('built'); } break;
+      case 'researched': if (!attract) { toast(`${TECH[d].name} 연구가 완료되었습니다`); sfx('research'); } break;
       case 'trained': if (!attract) sfx('trained'); break;
-      case 'destroyed': if (attract) break; if (d.team === 0) toast(`Our ${d.d.name} has been destroyed`, 'bad'); else if (d.seen) toast(`Enemy ${d.d.name} razed`); break;
-      case 'eliminated': if (attract) break; if (d.id === 0) toast('Our host is broken', 'bad'); else toast(`${d.name} is defeated`); break;
-      case 'aiattack': if (!attract) toast(`Scouts report ${d.size} ${G.teams[d.team].name} soldiers marching on us`, 'warn'); break;
+      case 'destroyed': if (attract) break; if (d.team === 0) toast(`우리 ${d.d.name}${josa(d.d.name, '이/가')} 파괴되었습니다`, 'bad'); else if (d.seen) toast(`적의 ${d.d.name}${josa(d.d.name, '이/가')} 파괴되었습니다`); break;
+      case 'eliminated': if (attract) break; if (d.id === 0) toast('우리 군대가 무너졌습니다', 'bad'); else toast(`${d.name}${josa(d.name, '이/가')} 패배했습니다`); break;
+      case 'aiattack': if (!attract) toast(`정찰병 보고: ${G.teams[d.team].name} 병사 ${d.size}명이 우리를 향해 진군하고 있습니다`, 'warn'); break;
       case 'over': if (!attract) setTimeout(showEnd, 2200); break;
     }
   };
@@ -6249,8 +6250,8 @@ function startBattle() {
   $('#top').hidden = false; $('#bar').hidden = false;
   G.paused = false;
   refreshPanel(true); hud();
-  toast(tl('Set your peasants to work. Right-click a forest, the berry bushes or a mine.', 'Tap Idle to pick a peasant, then tap a forest, the berry bushes or a mine.'));
-  setTimeout(() => toast(tl('Select peasants and pick a building from the grid to build.', 'Drag to move the map, pinch to zoom, two fingers twist to turn. Hold and drag to select many.')), 4500);
+  toast(tl('농민을 일터에 배치하세요. 숲, 열매 덤불, 광산을 우클릭하세요.', '"유휴"를 탭해 농민을 선택한 다음 숲, 열매 덤불, 광산을 탭하세요.'));
+  setTimeout(() => toast(tl('농민을 선택하고 격자에서 건물을 골라 건설하세요.', '드래그로 지도를 움직이고, 핀치로 확대·축소, 두 손가락으로 비틀어 회전합니다. 길게 누른 후 드래그하면 여럿을 선택합니다.')), 4500);
   $('#game').focus();
 }
 function togglePause(on) {
@@ -6261,11 +6262,11 @@ function togglePause(on) {
 }
 function showEnd() {
   const win = G.winner === G.teams[0].side;
-  $('#end-title').textContent = win ? 'Victory' : 'Defeat';
+  $('#end-title').textContent = win ? '승리' : '패배';
   const m = Math.floor(G.t / 60), s = Math.floor(G.t % 60);
-  $('#end-lede').textContent = win ? `The rival towns are ash. The Wild Fields are yours after ${m} minutes ${s} seconds.` : `Our town hall has fallen after ${m} minutes ${s} seconds. The steppe belongs to others now.`;
-  const rows = G.teams.map(t => `<tr><td><span class="swatch" style="background:${t.color}"></span>${t.name}${t.id === 0 ? ' (you)' : ''}</td><td>${t.stats.trained}</td><td>${t.stats.lost}</td><td>${t.stats.kills}</td><td>${t.stats.razed}</td><td>${t.stats.gathered.reduce((a, b) => a + b, 0)}</td><td>${t.stats.peak}</td></tr>`).join('');
-  $('#endstats').innerHTML = `<thead><tr><th>Host</th><th>Raised</th><th>Lost</th><th>Killed</th><th>Razed</th><th>Gathered</th><th>Peak pop.</th></tr></thead><tbody>${rows}</tbody>`;
+  $('#end-lede').textContent = win ? `적의 마을은 잿더미가 되었습니다. ${m}분 ${s}초 만에 야생의 초원이 당신의 것이 되었습니다.` : `${m}분 ${s}초 만에 우리 마을 회관이 무너졌습니다. 이제 초원은 남의 것입니다.`;
+  const rows = G.teams.map(t => `<tr><td><span class="swatch" style="background:${t.color}"></span>${t.name}${t.id === 0 ? ' (나)' : ''}</td><td>${t.stats.trained}</td><td>${t.stats.lost}</td><td>${t.stats.kills}</td><td>${t.stats.razed}</td><td>${t.stats.gathered.reduce((a, b) => a + b, 0)}</td><td>${t.stats.peak}</td></tr>`).join('');
+  $('#endstats').innerHTML = `<thead><tr><th>진영</th><th>생산</th><th>손실</th><th>처치</th><th>파괴</th><th>채집</th><th>최대 인구</th></tr></thead><tbody>${rows}</tbody>`;
   $('#end').hidden = false;
   sfx(win ? 'victory' : 'defeat');
 }
@@ -6334,11 +6335,11 @@ function adaptQuality(dt) {
     PERF.slow = 0; PERF.ema = 16; PERF.grace = 6;
     setQuality(to);
     document.querySelectorAll('#o-q button, #p-q button').forEach(b => b.classList.toggle('on', +b.dataset.v === to));
-    if (!attract) toast(`Graphics lowered to ${QUAL.names[to]} to keep the battle smooth. Change it in the menu.`);
+    if (!attract) toast(`전투를 부드럽게 유지하기 위해 그래픽 품질을 '${QUAL.names[to]}' 단계로 낮췄습니다. 메뉴에서 변경할 수 있습니다.`);
   }
 }
 function boot() {
-  if (!window.THREE) { $('#btn-start').textContent = 'The 3D engine did not load. Check your connection and reload.'; return; }
+  if (!window.THREE) { $('#btn-start').textContent = '3D 엔진을 불러오지 못했습니다. 연결을 확인하고 새로고침하세요.'; return; }
   if (matchMedia('(pointer: coarse)').matches) { touchMode(true); QUAL.level = 1; }
   try { const q = +localStorage.getItem('wf-quality'); if (q >= 0 && q <= 3 && localStorage.getItem('wf-quality') !== null) QUAL.level = q; } catch (_) { }
   document.querySelectorAll('#o-q button').forEach(b => b.classList.toggle('on', +b.dataset.v === QUAL.level));
@@ -6346,9 +6347,9 @@ function boot() {
   overlay = $('#overlay'); octx = overlay.getContext('2d');
   MINI.cv = $('#mini'); MINI.ctx = MINI.cv.getContext('2d');
   const btn = $('#btn-start');
-  loadAssets(p => { btn.textContent = `Loading the steppe… ${Math.round(p * 100)}%`; }).then(ok => {
+  loadAssets(p => { btn.textContent = `초원을 불러오는 중… ${Math.round(p * 100)}%`; }).then(ok => {
     const cr = document.querySelector('.credit');
-    if (cr) cr.textContent = ok ? `Scanned rocks, plants, props and textures: Poly Haven (CC0) · ${Object.keys(ASSETS.geo).length} models loaded` + (ASSETS.fails ? ` · ${ASSETS.fails} files missing` : '') : 'Scanned assets did not load, so the built-in look is used. Reload the page to try again.';
+    if (cr) cr.textContent = ok ? `스캔된 바위, 식물, 소품, 텍스처: Poly Haven (CC0) · 모델 ${Object.keys(ASSETS.geo).length}개 로드됨` + (ASSETS.fails ? ` · 파일 ${ASSETS.fails}개 누락` : '') : '스캔 에셋을 불러오지 못해 기본 외형을 사용합니다. 페이지를 새로고침해 다시 시도하세요.';
     boot2();
   });
 }
@@ -6373,7 +6374,7 @@ function boot2() {
   $('#btn-again').addEventListener('click', () => { $('#end').hidden = true; $('#top').hidden = true; $('#bar').hidden = true; $('#start').hidden = false; startAttract(); });
   $('#btn-watch').addEventListener('click', () => { $('#end').hidden = true; UI.watch = true; });
   startAttract();
-  $('#btn-start').disabled = false; $('#btn-start').textContent = 'Begin';
+  $('#btn-start').disabled = false; $('#btn-start').textContent = '시작';
   requestAnimationFrame(frame);
   window.__wf = { G, CAM, UI, startBattle, step, BENT, RV, renderer, orderMove, spawnUnit, placeBuilding, setSel, smartCommand, QUAL, applyQuality, pickAt, project, startPlace, confirmPlace, queueUnit, FX, newGame, setupWorld, updateFog, centerOn, renderIcons };
 }

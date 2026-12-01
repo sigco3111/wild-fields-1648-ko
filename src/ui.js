@@ -143,11 +143,11 @@ function onScreen(u) { const s = project(u.x, heightAt(u.x, u.z) + 0.3, u.z); re
 // ---------- building placement ----------
 function startPlace(type) {
   const d = BT[type];
-  if (d.needs && !G.builds.some(b => b.team === 0 && b.type === d.needs && b.done)) { toast(`Build an ${BT[d.needs].name} first`, 'warn'); sfx('no'); return; }
+  if (d.needs && !G.builds.some(b => b.team === 0 && b.type === d.needs && b.done)) { toast(`먼저 ${BT[d.needs].name}${josa(BT[d.needs].name, '을/를')} 지어야 합니다`, 'warn'); sfx('no'); return; }
   if (!canAfford(0, d.cost)) { toast(needText(0, d.cost), 'warn'); sfx('no'); return; }
   UI.place = { type, tx: undefined, tz: undefined };
   UI.amode = false;
-  if (TOUCH.on) { UI.mouse.x = VW / 2; UI.mouse.y = VH * 0.42; touchHint('place', 'Tap where it should stand, then tap the outline or Build here'); }
+  if (TOUCH.on) { UI.mouse.x = VW / 2; UI.mouse.y = VH * 0.42; touchHint('place', '세울 위치를 탭한 다음 윤곽이나 "여기에 건설" 버튼을 탭하세요'); }
   updatePlaceFromMouse();
 }
 function updatePlaceFromMouse() {
@@ -159,7 +159,7 @@ function updatePlaceFromMouse() {
 function confirmPlace(shift) {
   const p = UI.place; if (!p || p.tx === undefined) return;
   const d = BT[p.type];
-  if (!canPlace(0, p.type, p.tx, p.tz)) { toast('You cannot build there', 'warn'); sfx('no'); return; }
+  if (!canPlace(0, p.type, p.tx, p.tz)) { toast('그곳에는 건설할 수 없습니다', 'warn'); sfx('no'); return; }
   if (!canAfford(0, d.cost)) { toast(needText(0, d.cost), 'warn'); sfx('no'); UI.place = null; return; }
   pay(0, d.cost);
   const b = placeBuilding(p.type, 0, p.tx, p.tz, false);
@@ -241,10 +241,10 @@ function cmdTip(c) {
   const tm = G.teams[0];
   const cost = arr => `<div class="cost">${arr.map((v, i) => v ? `<span class="${tm.res[i] < v ? 'no' : ''}">${v} ${RES[i]}</span>` : '').join('')}</div>`;
   const hk = c.hk && !TOUCH.on ? ` <kbd style="font-size:12px">${c.hk}</kbd>` : '';
-  if (c.kind === 'build') { const d = BT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}${d.needs ? ` Requires an ${BT[d.needs].name}.` : ''}</p>`; }
-  if (c.kind === 'train') { const d = UT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}</p><p style="margin-top:4px">${d.hp} hp · armour ${d.armor}/${d.parmor}${d.gun ? ` · range ${d.gun.range}` : d.art ? ` · range ${d.art.range}` : ''} · ${d.time}s${d.needs ? ` · needs an ${BT[d.needs].name}` : ''}. ${tl('Shift-click queues five.', 'Hold the button to queue five.')}</p>`; }
-  if (c.kind === 'tech') { const T = TECH[c.id]; return `<h4>${T.name}${hk}</h4>${tm.techs.has(c.id) ? '<div class="cost">Researched</div>' : cost(T.cost)}<p>${T.desc}</p>`; }
-  const T = { stop: ['Stop', 'Drop the current order.'], hold: ['Hold ground', 'Stand fast and fire only at what comes into range.'], amove: ['Attack-move', tl('Click a spot: march there and fight everything on the way. Hotkey A.', 'Tap a spot: march there and fight everything on the way.')], cancel: ['Cancel', 'Cancel the last item in the queue and get the cost back.'], line: ['Line', tl('Re-form in a wide line, three ranks deep. Right-drag on the ground to draw any front you like.', 'Re-form in a wide line, three ranks deep.')], column: ['Column', 'Re-form in a narrow column for roads and fords.'], square: ['Square', 'Re-form in a deep block.'] };
+  if (c.kind === 'build') { const d = BT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}${d.needs ? ` ${BT[d.needs].name} 필요.` : ''}</p>`; }
+  if (c.kind === 'train') { const d = UT[c.id]; return `<h4>${d.name}${hk}</h4>${cost(d.cost)}<p>${d.desc}</p><p style="margin-top:4px">체력 ${d.hp} · 방어력 ${d.armor}/${d.parmor}${d.gun ? ` · 사거리 ${d.gun.range}` : d.art ? ` · 사거리 ${d.art.range}` : ''} · ${d.time}초${d.needs ? ` · ${BT[d.needs].name} 필요` : ''}. ${tl('Shift+클릭으로 5개씩 예약합니다.', '버튼을 길게 눌러 5개씩 예약합니다.')}</p>`; }
+  if (c.kind === 'tech') { const T = TECH[c.id]; return `<h4>${T.name}${hk}</h4>${tm.techs.has(c.id) ? '<div class="cost">연구 완료</div>' : cost(T.cost)}<p>${T.desc}</p>`; }
+  const T = { stop: ['정지', '현재 명령을 중단합니다.'], hold: ['진지 사수', '제자리를 지키며 사거리 안으로 들어온 적만 공격합니다.'], amove: ['공격 이동', tl('지점을 클릭하면 그곳으로 행군하며 마주치는 적과 모두 싸웁니다. 단축키 A.', '지점을 탭하면 그곳으로 행군하며 마주치는 적과 모두 싸웁니다.')], cancel: ['취소', '대기열의 마지막 항목을 취소하고 비용을 돌려받습니다.'], line: ['횡대열', tl('세 줄 깊이의 넓은 횡열로 재편성합니다. 지상에서 우클릭 드래그로 원하는 전열을 그릴 수 있습니다.', '세 줄 깊이의 넓은 횡열로 재편성합니다.')], column: ['종대열', '도로와 여울에 맞는 좁은 종열로 재편성합니다.'], square: ['방진', '깊은 방진으로 재편성합니다.'] };
   const k = c.kind === 'form' ? c.id : c.kind;
   return `<h4>${T[k][0]}${hk}</h4><p>${T[k][1]}</p>`;
 }
@@ -284,11 +284,11 @@ function renderCmds() {
 
 // ---------- selection panel ----------
 function stateText(u) {
-  if (u.state === 'gather' && u.job) { const k = u.job.kind; const r = { tree: 'Chopping wood', stone: 'Quarrying stone', gold: 'Mining gold', farm: 'Farming', berry: 'Picking berries' }[k]; return u.sub === 'return' ? `Carrying ${Math.floor(u.carry)} ${RES[u.carryRes] || ''} home` : `${r}${u.carry >= 1 ? ` (${Math.floor(u.carry)}/${G.teams[u.team].mod.carry})` : ''}`; }
-  if (u.state === 'build') return u.bld && u.bld.done ? 'Repairing' : 'Building';
-  if (u.state === 'attack') return u.cd > 0 && (u.d.gun || u.d.art) ? 'Reloading' : 'Fighting';
-  if (u.state === 'move') return u.amove ? 'Advancing' : 'Marching';
-  return u.hold ? 'Holding ground' : 'Idle';
+  if (u.state === 'gather' && u.job) { const k = u.job.kind; const r = { tree: '벌목 중', stone: '채석 중', gold: '금 채굴 중', farm: '농사 중', berry: '열매 채집 중' }[k]; return u.sub === 'return' ? `${RES[u.carryRes] || ''} ${Math.floor(u.carry)} 운반 중` : `${r}${u.carry >= 1 ? ` (${Math.floor(u.carry)}/${G.teams[u.team].mod.carry})` : ''}`; }
+  if (u.state === 'build') return u.bld && u.bld.done ? '수리 중' : '건설 중';
+  if (u.state === 'attack') return u.cd > 0 && (u.d.gun || u.d.art) ? '재장전 중' : '전투 중';
+  if (u.state === 'move') return u.amove ? '진격 중' : '행군 중';
+  return u.hold ? '진지 사수 중' : '대기 중';
 }
 function refreshPanel(force) {
   UI.sel = UI.sel.filter(e => e.hp > 0);
@@ -301,11 +301,11 @@ function refreshPanel(force) {
   $('#sel').classList.toggle('none', !sel.length && !UI.inspect);
   if (!sel.length) {
     if (UI.inspect) {
-      const d = UI.inspect, nm = { gold: 'Gold mine', stone: 'Stone quarry', berry: 'Berry bushes' }[d.type];
-      name.textContent = nm; sub.textContent = `${Math.ceil(d.amt)} ${d.type === 'berry' ? 'food' : d.type} left`; hp.hidden = true;
+      const d = UI.inspect, nm = { gold: '금광', stone: '채석장', berry: '열매 덤불' }[d.type];
+      name.textContent = nm; sub.textContent = `남은 양 ${Math.ceil(d.amt)}`; hp.hidden = true;
       por.innerHTML = UI.icons['d_' + d.type] ? `<img src="${UI.icons['d_' + d.type]}" alt="">` : '';
     } else {
-      name.textContent = G.teams[0] ? G.teams[0].name : ''; sub.textContent = 'Select a unit or building'; hp.hidden = true; por.innerHTML = UI.icons.crest ? `<img src="${UI.icons.crest}" alt="">` : '';
+      name.textContent = G.teams[0] ? G.teams[0].name : ''; sub.textContent = '유닛이나 건물을 선택하세요'; hp.hidden = true; por.innerHTML = UI.icons.crest ? `<img src="${UI.icons.crest}" alt="">` : '';
     }
     renderCmds(); return;
   }
@@ -320,22 +320,22 @@ function refreshPanel(force) {
       sub.textContent = (e.team === 0 ? '' : tm.name + ' · ') + stateText(e);
       const m = tm.mod, atk = e.d.gun ? e.d.gun.dmg : e.d.art ? Math.round(e.d.art.dmg * m.cannon) : e.d.melee.dmg + (e.type === 'pikeman' ? m.pike : 0);
       const arm = e.d.armor + (e.d.cls === 'inf' ? m.infArmor : 0), parm = e.d.parmor + (e.d.cls === 'inf' ? m.infArmor : 0);
-      stats.innerHTML = `<span>HP <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>Attack <b>${atk}</b></span><span>Armour <b>${arm}/${parm}</b></span>${e.d.gun || e.d.art ? `<span>Range <b>${attackRange(e)}</b></span>` : ''}<span>Speed <b>${e.d.speed}</b></span>`;
+      stats.innerHTML = `<span>체력 <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>공격력 <b>${atk}</b></span><span>방어력 <b>${arm}/${parm}</b></span>${e.d.gun || e.d.art ? `<span>사거리 <b>${attackRange(e)}</b></span>` : ''}<span>속도 <b>${e.d.speed}</b></span>`;
     } else {
-      const st = !e.done ? `Under construction, ${Math.floor(e.prog * 100)}%` : e.research ? `Researching ${TECH[e.research.id].name}` : e.queue.length ? `Training ${UT[e.queue[0]].name}` : e.d.drop ? 'Takes ' + RES.filter((r, i) => e.d.drop[i]).join(', ') : e.d.pop ? `Houses ${e.d.pop}` : e.type === 'farm' ? (e.farmer ? 'Being farmed' : tl('No farmer. Right-click it with a peasant', 'No farmer. Tap it with a peasant selected')) : '';
+      const st = !e.done ? `건설 중 ${Math.floor(e.prog * 100)}%` : e.research ? `${TECH[e.research.id].name} 연구 중` : e.queue.length ? `${UT[e.queue[0]].name} 훈련 중` : e.d.drop ? '자원 보관: ' + RES.filter((r, i) => e.d.drop[i]).join(', ') : e.d.pop ? `인구 ${e.d.pop} 수용` : e.type === 'farm' ? (e.farmer ? '경작 중' : tl('담당 농민이 없습니다. 농민으로 우클릭하세요', '담당 농민이 없습니다. 농민을 선택한 상태에서 탭하세요')) : '';
       sub.textContent = (e.team === 0 ? '' : tm.name + ' · ') + st;
-      stats.innerHTML = `<span>HP <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>Armour <b>${e.d.armor || 0}</b></span>${e.d.gun ? `<span>Range <b>${e.d.gun.range + tm.mod.range}</b></span>` : ''}`;
+      stats.innerHTML = `<span>체력 <b>${Math.ceil(e.hp)}/${e.maxhp}</b></span><span>방어력 <b>${e.d.armor || 0}</b></span>${e.d.gun ? `<span>사거리 <b>${e.d.gun.range + tm.mod.range}</b></span>` : ''}`;
       if (e.team === 0) {
-        if (e.research) { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = 'Cancel research'; b2.innerHTML = `<img src="${UI.icons['t_' + e.research.id]}" alt=""><i style="width:${e.research.t / TECH[e.research.id].time * 100}%"></i>`; b2.onclick = () => { cancelResearch(e); refreshPanel(true); }; queue.appendChild(b2); }
-        e.queue.forEach((t, i) => { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = 'Cancel ' + UT[t].name; b2.innerHTML = `<img src="${UI.icons['u_' + t]}" alt="">${i === 0 ? `<i style="width:${e.qt / UT[t].time * 100}%"></i>` : ''}`; b2.onclick = () => { const k = e.queue.lastIndexOf(t); if (k >= 0) { e.queue.splice(k, 1); refund(0, UT[t].cost); if (k === 0) e.qt = 0; } refreshPanel(true); }; queue.appendChild(b2); });
+        if (e.research) { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = '연구 취소'; b2.innerHTML = `<img src="${UI.icons['t_' + e.research.id]}" alt=""><i style="width:${e.research.t / TECH[e.research.id].time * 100}%"></i>`; b2.onclick = () => { cancelResearch(e); refreshPanel(true); }; queue.appendChild(b2); }
+        e.queue.forEach((t, i) => { const b2 = document.createElement('button'); b2.className = 'qi'; b2.title = UT[t].name + ' 취소'; b2.innerHTML = `<img src="${UI.icons['u_' + t]}" alt="">${i === 0 ? `<i style="width:${e.qt / UT[t].time * 100}%"></i>` : ''}`; b2.onclick = () => { const k = e.queue.lastIndexOf(t); if (k >= 0) { e.queue.splice(k, 1); refund(0, UT[t].cost); if (k === 0) e.qt = 0; } refreshPanel(true); }; queue.appendChild(b2); });
       }
     }
   } else {
     const counts = {}; for (const u of sel) counts[u.type] = (counts[u.type] || 0) + 1;
     por.innerHTML = `<img src="${UI.icons['u_' + e.type] || ''}" alt="">`;
-    const plural = (t, n) => n === 1 ? UT[t].name : UT[t].name === 'Pikeman' ? 'Pikemen' : UT[t].name === 'Cossack Rider' ? 'Cossack Riders' : UT[t].name + 's';
+    const plural = (t, n) => `${UT[t].name} ${n}명`;
     const kinds = Object.entries(counts);
-    name.textContent = kinds.length === 1 ? `${kinds[0][1]} ${plural(kinds[0][0], kinds[0][1])}` : kinds.length === 2 ? kinds.map(([t, n]) => `${n} ${plural(t, n)}`).join(' and ') : `${sel.length} men`;
+    name.textContent = kinds.length === 1 ? plural(kinds[0][0], kinds[0][1]) : kinds.length === 2 ? kinds.map(([t, n]) => plural(t, n)).join(', ') : `${sel.length}명`;
     sub.textContent = Object.entries(counts).map(([t, n]) => `${UT[t].name} ×${n}`).join(' · ');
     let hpS = 0, hpM = 0; for (const u of sel) { hpS += u.hp; hpM += u.maxhp; }
     hp.firstElementChild.style.width = clamp(hpS / hpM * 100, 0, 100) + '%';
@@ -419,7 +419,7 @@ function setupInput() {
     if (k === 'F10') { togglePause(true); e.preventDefault(); return; }
     if (/^[0-9]$/.test(k)) {
       const n = +k;
-      if (e.ctrlKey || e.metaKey) { e.preventDefault(); UI.groups[n] = mine().map(u => u.id); toast(`Group ${n} set`, ''); return; }
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); UI.groups[n] = mine().map(u => u.id); toast(`${n}번 부대로 지정했습니다`, ''); return; }
       const ids = UI.groups[n]; if (!ids) return;
       const units = G.units.filter(u => ids.includes(u.id));
       if (!units.length) return;
@@ -467,11 +467,11 @@ function setupInput() {
 function setSpeed() { G.speed = UI.speeds[UI.speedI]; $('#btn-speed').textContent = G.speed + '×'; }
 function idleNext() {
   const idle = G.units.filter(u => u.team === 0 && u.d.cls === 'worker' && u.state === 'idle');
-  if (!idle.length) { toast('Every peasant is at work'); return; }
+  if (!idle.length) { toast('모든 농민이 일하고 있습니다'); return; }
   UI.idleI = ((UI.idleI || 0) + 1) % idle.length;
   const u = idle[UI.idleI]; setSel([u]); centerOn(u.x, u.z); sfx('select');
 }
-function armyAll() { const a = G.units.filter(u => u.team === 0 && u.d.cls !== 'worker'); if (a.length) { setSel(a); sfx('select'); } else toast('You have no soldiers yet. Build a Barracks'); }
+function armyAll() { const a = G.units.filter(u => u.team === 0 && u.d.cls !== 'worker'); if (a.length) { setSel(a); sfx('select'); } else toast('아직 병사가 없습니다. 병영을 건설하세요'); }
 function edgeScroll(dt) {
   let dx = 0, dz = 0;
   const m = UI.mouse, e = 6;

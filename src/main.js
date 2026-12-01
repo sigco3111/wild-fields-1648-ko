@@ -10,18 +10,18 @@ function wireHooks() {
       case 'placed': if (WORLD) terrainFlatten(d); break;
       case 'treefall': treeFell(d); break;
       case 'fog': fogDirty = true; break;
-      case 'depleted': if (!attract && G.vis[idx(d.tx, d.tz)]) toast(`A ${d.type === 'berry' ? 'berry patch' : d.type + (d.type === 'gold' ? ' mine' : ' quarry')} is worked out`); break;
+      case 'depleted': if (!attract && G.vis[idx(d.tx, d.tz)]) toast(`${d.type === 'berry' ? '열매 덤불' : d.type === 'gold' ? '금광' : '채석장'}이 고갈되었습니다`); break;
       case 'attacked': if (attract) break;
         if (G.t - UI.attackT > 14 || !UI.lastAlert || hyp(UI.lastAlert.x - d.x, UI.lastAlert.z - d.z) > 18) {
-          if (G.t - UI.attackT > 4) { UI.attackT = G.t; showAlert(d.kind === 'b' ? `${d.d.name} under attack` : d.d.cls === 'worker' ? 'Peasants under attack' : 'Our men are engaged', d.x, d.z); sfx('horn'); }
+          if (G.t - UI.attackT > 4) { UI.attackT = G.t; showAlert(d.kind === 'b' ? `${d.d.name}${josa(d.d.name, '이/가')} 공격받고 있습니다` : d.d.cls === 'worker' ? '농민이 공격받고 있습니다' : '우리 병력이 교전 중입니다', d.x, d.z); sfx('horn'); }
         }
         break;
-      case 'built': if (!attract && d.team === 0) { toast(`${d.d.name} completed`); sfx('built'); } break;
-      case 'researched': if (!attract) { toast(`${TECH[d].name} researched`); sfx('research'); } break;
+      case 'built': if (!attract && d.team === 0) { toast(`${d.d.name}${josa(d.d.name, '이/가')} 완공되었습니다`); sfx('built'); } break;
+      case 'researched': if (!attract) { toast(`${TECH[d].name} 연구가 완료되었습니다`); sfx('research'); } break;
       case 'trained': if (!attract) sfx('trained'); break;
-      case 'destroyed': if (attract) break; if (d.team === 0) toast(`Our ${d.d.name} has been destroyed`, 'bad'); else if (d.seen) toast(`Enemy ${d.d.name} razed`); break;
-      case 'eliminated': if (attract) break; if (d.id === 0) toast('Our host is broken', 'bad'); else toast(`${d.name} is defeated`); break;
-      case 'aiattack': if (!attract) toast(`Scouts report ${d.size} ${G.teams[d.team].name} soldiers marching on us`, 'warn'); break;
+      case 'destroyed': if (attract) break; if (d.team === 0) toast(`우리 ${d.d.name}${josa(d.d.name, '이/가')} 파괴되었습니다`, 'bad'); else if (d.seen) toast(`적의 ${d.d.name}${josa(d.d.name, '이/가')} 파괴되었습니다`); break;
+      case 'eliminated': if (attract) break; if (d.id === 0) toast('우리 군대가 무너졌습니다', 'bad'); else toast(`${d.name}${josa(d.name, '이/가')} 패배했습니다`); break;
+      case 'aiattack': if (!attract) toast(`정찰병 보고: ${G.teams[d.team].name} 병사 ${d.size}명이 우리를 향해 진군하고 있습니다`, 'warn'); break;
       case 'over': if (!attract) setTimeout(showEnd, 2200); break;
     }
   };
@@ -67,8 +67,8 @@ function startBattle() {
   $('#top').hidden = false; $('#bar').hidden = false;
   G.paused = false;
   refreshPanel(true); hud();
-  toast(tl('Set your peasants to work. Right-click a forest, the berry bushes or a mine.', 'Tap Idle to pick a peasant, then tap a forest, the berry bushes or a mine.'));
-  setTimeout(() => toast(tl('Select peasants and pick a building from the grid to build.', 'Drag to move the map, pinch to zoom, two fingers twist to turn. Hold and drag to select many.')), 4500);
+  toast(tl('농민을 일터에 배치하세요. 숲, 열매 덤불, 광산을 우클릭하세요.', '"유휴"를 탭해 농민을 선택한 다음 숲, 열매 덤불, 광산을 탭하세요.'));
+  setTimeout(() => toast(tl('농민을 선택하고 격자에서 건물을 골라 건설하세요.', '드래그로 지도를 움직이고, 핀치로 확대·축소, 두 손가락으로 비틀어 회전합니다. 길게 누른 후 드래그하면 여럿을 선택합니다.')), 4500);
   $('#game').focus();
 }
 function togglePause(on) {
@@ -79,11 +79,11 @@ function togglePause(on) {
 }
 function showEnd() {
   const win = G.winner === G.teams[0].side;
-  $('#end-title').textContent = win ? 'Victory' : 'Defeat';
+  $('#end-title').textContent = win ? '승리' : '패배';
   const m = Math.floor(G.t / 60), s = Math.floor(G.t % 60);
-  $('#end-lede').textContent = win ? `The rival towns are ash. The Wild Fields are yours after ${m} minutes ${s} seconds.` : `Our town hall has fallen after ${m} minutes ${s} seconds. The steppe belongs to others now.`;
-  const rows = G.teams.map(t => `<tr><td><span class="swatch" style="background:${t.color}"></span>${t.name}${t.id === 0 ? ' (you)' : ''}</td><td>${t.stats.trained}</td><td>${t.stats.lost}</td><td>${t.stats.kills}</td><td>${t.stats.razed}</td><td>${t.stats.gathered.reduce((a, b) => a + b, 0)}</td><td>${t.stats.peak}</td></tr>`).join('');
-  $('#endstats').innerHTML = `<thead><tr><th>Host</th><th>Raised</th><th>Lost</th><th>Killed</th><th>Razed</th><th>Gathered</th><th>Peak pop.</th></tr></thead><tbody>${rows}</tbody>`;
+  $('#end-lede').textContent = win ? `적의 마을은 잿더미가 되었습니다. ${m}분 ${s}초 만에 야생의 초원이 당신의 것이 되었습니다.` : `${m}분 ${s}초 만에 우리 마을 회관이 무너졌습니다. 이제 초원은 남의 것입니다.`;
+  const rows = G.teams.map(t => `<tr><td><span class="swatch" style="background:${t.color}"></span>${t.name}${t.id === 0 ? ' (나)' : ''}</td><td>${t.stats.trained}</td><td>${t.stats.lost}</td><td>${t.stats.kills}</td><td>${t.stats.razed}</td><td>${t.stats.gathered.reduce((a, b) => a + b, 0)}</td><td>${t.stats.peak}</td></tr>`).join('');
+  $('#endstats').innerHTML = `<thead><tr><th>진영</th><th>생산</th><th>손실</th><th>처치</th><th>파괴</th><th>채집</th><th>최대 인구</th></tr></thead><tbody>${rows}</tbody>`;
   $('#end').hidden = false;
   sfx(win ? 'victory' : 'defeat');
 }
@@ -152,11 +152,11 @@ function adaptQuality(dt) {
     PERF.slow = 0; PERF.ema = 16; PERF.grace = 6;
     setQuality(to);
     document.querySelectorAll('#o-q button, #p-q button').forEach(b => b.classList.toggle('on', +b.dataset.v === to));
-    if (!attract) toast(`Graphics lowered to ${QUAL.names[to]} to keep the battle smooth. Change it in the menu.`);
+    if (!attract) toast(`전투를 부드럽게 유지하기 위해 그래픽 품질을 '${QUAL.names[to]}' 단계로 낮췄습니다. 메뉴에서 변경할 수 있습니다.`);
   }
 }
 function boot() {
-  if (!window.THREE) { $('#btn-start').textContent = 'The 3D engine did not load. Check your connection and reload.'; return; }
+  if (!window.THREE) { $('#btn-start').textContent = '3D 엔진을 불러오지 못했습니다. 연결을 확인하고 새로고침하세요.'; return; }
   if (matchMedia('(pointer: coarse)').matches) { touchMode(true); QUAL.level = 1; }
   try { const q = +localStorage.getItem('wf-quality'); if (q >= 0 && q <= 3 && localStorage.getItem('wf-quality') !== null) QUAL.level = q; } catch (_) { }
   document.querySelectorAll('#o-q button').forEach(b => b.classList.toggle('on', +b.dataset.v === QUAL.level));
@@ -164,9 +164,9 @@ function boot() {
   overlay = $('#overlay'); octx = overlay.getContext('2d');
   MINI.cv = $('#mini'); MINI.ctx = MINI.cv.getContext('2d');
   const btn = $('#btn-start');
-  loadAssets(p => { btn.textContent = `Loading the steppe… ${Math.round(p * 100)}%`; }).then(ok => {
+  loadAssets(p => { btn.textContent = `초원을 불러오는 중… ${Math.round(p * 100)}%`; }).then(ok => {
     const cr = document.querySelector('.credit');
-    if (cr) cr.textContent = ok ? `Scanned rocks, plants, props and textures: Poly Haven (CC0) · ${Object.keys(ASSETS.geo).length} models loaded` + (ASSETS.fails ? ` · ${ASSETS.fails} files missing` : '') : 'Scanned assets did not load, so the built-in look is used. Reload the page to try again.';
+    if (cr) cr.textContent = ok ? `스캔된 바위, 식물, 소품, 텍스처: Poly Haven (CC0) · 모델 ${Object.keys(ASSETS.geo).length}개 로드됨` + (ASSETS.fails ? ` · 파일 ${ASSETS.fails}개 누락` : '') : '스캔 에셋을 불러오지 못해 기본 외형을 사용합니다. 페이지를 새로고침해 다시 시도하세요.';
     boot2();
   });
 }
@@ -191,7 +191,7 @@ function boot2() {
   $('#btn-again').addEventListener('click', () => { $('#end').hidden = true; $('#top').hidden = true; $('#bar').hidden = true; $('#start').hidden = false; startAttract(); });
   $('#btn-watch').addEventListener('click', () => { $('#end').hidden = true; UI.watch = true; });
   startAttract();
-  $('#btn-start').disabled = false; $('#btn-start').textContent = 'Begin';
+  $('#btn-start').disabled = false; $('#btn-start').textContent = '시작';
   requestAnimationFrame(frame);
   window.__wf = { G, CAM, UI, startBattle, step, BENT, RV, renderer, orderMove, spawnUnit, placeBuilding, setSel, smartCommand, QUAL, applyQuality, pickAt, project, startPlace, confirmPlace, queueUnit, FX, newGame, setupWorld, updateFog, centerOn, renderIcons };
 }

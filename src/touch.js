@@ -187,7 +187,7 @@ function touchFrame(dt) {
     $('#tb-ok').hidden = !UI.place;
     $('#tb-x').hidden = !(UI.place || UI.amode);
     $('#tb-desel').hidden = !!(UI.place || UI.amode) || !(UI.sel.length || UI.inspect);
-    $('#tb-x').textContent = UI.amode ? 'Cancel attack' : 'Cancel';
+    $('#tb-x').textContent = UI.amode ? '공격 취소' : '취소';
   }
 }
 function touchHint(key, msg) {

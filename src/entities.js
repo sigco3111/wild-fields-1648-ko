@@ -555,7 +555,7 @@ function updateGather(u, dt) {
   const tm = G.teams[u.team], m = tm.mod, res = RES_OF[u.job.kind];
   if (u.sub === 'return') {
     const b = u.drop && alive(u.drop) && u.drop.done ? u.drop : (u.drop = dropFor(u, u.carryRes >= 0 ? u.carryRes : res));
-    if (!b) { u.state = 'idle'; if (u.team === 0) HOOK.toast('Build a Storehouse or Windmill to drop off ' + RES[u.carryRes >= 0 ? u.carryRes : res], 'warn'); return; }
+    if (!b) { u.state = 'idle'; if (u.team === 0) HOOK.toast(RES[u.carryRes >= 0 ? u.carryRes : res] + josa(RES[u.carryRes >= 0 ? u.carryRes : res], '을/를') + ' 맡기려면 창고나 풍차가 필요합니다', 'warn'); return; }
     if (bDist(u, b) < u.d.r + 0.35) {
       const amt = Math.floor(u.carry + 1e-6);
       if (u.carryRes >= 0) { tm.res[u.carryRes] += amt; tm.stats.gathered[u.carryRes] += amt; }
@@ -648,8 +648,8 @@ function afterBuild(u, b) {
 function queueUnit(b, type) {
   const d = UT[type], tm = G.teams[b.team];
   if (!b.done) return false;
-  if (d.needs && !G.builds.some(o => o.team === b.team && o.type === d.needs && o.done)) { if (b.team === 0) HOOK.toast(`Build an ${BT[d.needs].name} first`, 'warn'); return false; }
-  if (b.queue.length >= 8) { if (b.team === 0) HOOK.toast('The queue is full', 'warn'); return false; }
+  if (d.needs && !G.builds.some(o => o.team === b.team && o.type === d.needs && o.done)) { if (b.team === 0) HOOK.toast(`먼저 ${BT[d.needs].name}${josa(BT[d.needs].name, '을/를')} 지어야 합니다`, 'warn'); return false; }
+  if (b.queue.length >= 8) { if (b.team === 0) HOOK.toast('대기열이 가득 찼습니다', 'warn'); return false; }
   if (!canAfford(b.team, d.cost)) { if (b.team === 0) { HOOK.toast(needText(b.team, d.cost), 'warn'); HOOK.sfx('no'); } return false; }
   pay(b.team, d.cost); b.queue.push(type);
   return true;
@@ -690,7 +690,7 @@ function updateBuilding(b, dt) {
   const tm = G.teams[b.team], d = b.d;
   if (b.queue.length) {
     const ut = UT[b.queue[0]];
-    if (tm.pop + ut.pop > Math.min(tm.popCap, 250)) { if (b.team === 0 && (!b.popWarn || G.t - b.popWarn > 20)) { b.popWarn = G.t; HOOK.toast(tm.popCap >= 250 ? 'Population is at the 250 limit' : 'Not enough housing. Build a House', 'warn'); } }
+    if (tm.pop + ut.pop > Math.min(tm.popCap, 250)) { if (b.team === 0 && (!b.popWarn || G.t - b.popWarn > 20)) { b.popWarn = G.t; HOOK.toast(tm.popCap >= 250 ? '인구가 250 상한에 도달했습니다' : '주거 공간이 부족합니다. 민가를 건설하세요', 'warn'); } }
     else {
       b.qt += dt * (tm.ai ? tm.aiTrain || 1 : 1);
       if (b.qt >= ut.time) {
