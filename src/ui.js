@@ -263,7 +263,7 @@ function renderCmds() {
     b.className = 'cmd ' + (st === 'off' ? 'off' : st === 'on' ? 'on' : st === 'done' ? 'off' : '');
     const ic = cmdIcon(c);
     b.innerHTML = `${ic ? `<img src="${ic}" alt="">` : ''}<span class="k">${GRID_KEYS[i]}</span>`;
-    b.setAttribute('aria-label', (c.id ? (BT[c.id] || UT[c.id] || TECH[c.id] || { name: c.id }).name : c.kind));
+    b.setAttribute('aria-label', (c.id ? (BT[c.id] || UT[c.id] || TECH[c.id] || { name: { line: '횡대열', column: '종대열', square: '방진' }[c.id] || c.id }).name : ({ stop: '정지', hold: '진지 사수', amove: '공격 이동', cancel: '취소' }[c.kind] || c.kind)));
     if (TOUCH.on) {
       // tap runs it and shows what it costs, holding it queues five (or keeps placing)
       let lp = 0, fired = false;
